@@ -3,59 +3,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grace Shopping Mall - Warangal</title>
+    <title>Grace Shopping Mall — Warangal</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        .modal-backdrop { background-color: rgba(0, 0, 0, 0.65); backdrop-filter: blur(4px); }
+        :root {
+            --emerald-deep: #082E23;
+            --emerald-rich: #0F4736;
+            --gold-primary: #C69749;
+            --gold-light: #E6C786;
+            --ivory-bg: #FAF7F2;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--ivory-bg);
+            color: #1F2937;
+        }
+        .font-serif-royal {
+            font-family: 'Playfair Display', serif;
+        }
+        .modal-backdrop {
+            background-color: rgba(5, 24, 18, 0.78);
+            backdrop-filter: blur(6px);
+        }
+        /* Subtle Royal Gold Lattice Pattern */
+        .royal-pattern {
+            background-color: #082E23;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(198, 151, 73, 0.22) 0%, transparent 65%),
+                repeating-linear-gradient(45deg, rgba(198, 151, 73, 0.05) 0px, rgba(198, 151, 73, 0.05) 1px, transparent 1px, transparent 22px),
+                repeating-linear-gradient(-45deg, rgba(198, 151, 73, 0.05) 0px, rgba(198, 151, 73, 0.05) 1px, transparent 1px, transparent 22px);
+        }
+        /* Gold Shimmer Gradient Text */
+        .gold-text {
+            background: linear-gradient(135deg, #F3DC9F 0%, #C69749 50%, #9E7229 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-btn {
+            background: linear-gradient(135deg, #D4A857 0%, #B88635 100%);
+        }
+        .gold-btn:hover {
+            background: linear-gradient(135deg, #DFB668 0%, #C69749 100%);
+        }
+        .gold-border {
+            border-color: rgba(198, 151, 73, 0.35);
+        }
+        .card-luxury {
+            background: #FFFFFF;
+            border: 1px solid rgba(198, 151, 73, 0.28);
+            box-shadow: 0 10px 28px -8px rgba(8, 46, 35, 0.08);
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+        .card-luxury:hover {
+            transform: translateY(-4px);
+            border-color: #C69749;
+            box-shadow: 0 18px 36px -10px rgba(8, 46, 35, 0.16);
+        }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800">
+<body class="antialiased selection:bg-amber-200 selection:text-emerald-950">
 
-    <!-- FULL-SCREEN MANDATORY LOGIN GATE -->
-    <div id="loginGate" class="fixed inset-0 z-50 bg-gradient-to-br from-blue-900 via-blue-800 to-gray-900 flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-7 relative">
-            <div class="text-center mb-5">
-                <div class="inline-flex items-center justify-center space-x-2 mb-1">
-                    <span class="text-3xl font-extrabold text-amber-500">GRACE</span>
-                    <span class="text-xl font-bold text-blue-900">Shopping Mall WGL</span>
+    <!-- FULL-SCREEN ROYAL MANDATORY LOGIN GATE -->
+    <div id="loginGate" class="fixed inset-0 z-50 royal-pattern flex items-center justify-center p-4 overflow-y-auto">
+        <div class="relative bg-[#FFFDF9] border-2 border-[#C69749]/60 rounded-3xl shadow-2xl max-w-md w-full p-7 sm:p-8 overflow-hidden">
+            
+            <!-- Decorative Gold Corner Filigrees -->
+            <svg class="w-12 h-12 text-[#C69749]/60 absolute top-2.5 left-2.5 pointer-events-none" viewBox="0 0 64 64" fill="none">
+                <path d="M4 36V12C4 7.58172 7.58172 4 12 4H36" stroke="currentColor" stroke-width="2"/>
+                <path d="M10 28V14C10 11.7909 11.7909 10 14 10H28" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+            </svg>
+            <svg class="w-12 h-12 text-[#C69749]/60 absolute top-2.5 right-2.5 rotate-90 pointer-events-none" viewBox="0 0 64 64" fill="none">
+                <path d="M4 36V12C4 7.58172 7.58172 4 12 4H36" stroke="currentColor" stroke-width="2"/>
+                <path d="M10 28V14C10 11.7909 11.7909 10 14 10H28" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+            </svg>
+            <svg class="w-12 h-12 text-[#C69749]/60 absolute bottom-2.5 left-2.5 -rotate-90 pointer-events-none" viewBox="0 0 64 64" fill="none">
+                <path d="M4 36V12C4 7.58172 7.58172 4 12 4H36" stroke="currentColor" stroke-width="2"/>
+                <path d="M10 28V14C10 11.7909 11.7909 10 14 10H28" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+            </svg>
+            <svg class="w-12 h-12 text-[#C69749]/60 absolute bottom-2.5 right-2.5 rotate-180 pointer-events-none" viewBox="0 0 64 64" fill="none">
+                <path d="M4 36V12C4 7.58172 7.58172 4 12 4H36" stroke="currentColor" stroke-width="2"/>
+                <path d="M10 28V14C10 11.7909 11.7909 10 14 10H28" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+            </svg>
+
+            <!-- Brand Header -->
+            <div class="text-center mb-6 relative z-10">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#082E23] border border-[#C69749] text-[#E6C786] shadow-md mb-2">
+                    <i class="fas fa-crown text-lg"></i>
                 </div>
-                <h2 id="modalTitle" class="text-2xl font-bold text-gray-800 mt-2">Store Login</h2>
-                <p id="modalSubtitle" class="text-gray-500 text-sm mt-1">Sign in with Email & Password to enter</p>
+                <div>
+                    <span class="font-serif-royal text-3xl font-extrabold tracking-wide text-[#082E23]">GRACE</span>
+                    <span class="block text-xs uppercase tracking-[0.28em] font-semibold text-[#B88635] mt-0.5">Shopping Mall • Warangal</span>
+                </div>
+
+                <!-- Decorative Gold Divider -->
+                <div class="flex items-center justify-center gap-2 my-3">
+                    <span class="h-px w-12 bg-gradient-to-r from-transparent to-[#C69749]"></span>
+                    <span class="text-[#C69749] text-xs">◆</span>
+                    <span class="h-px w-12 bg-gradient-to-l from-transparent to-[#C69749]"></span>
+                </div>
+
+                <h2 id="modalTitle" class="font-serif-royal text-2xl font-bold text-[#082E23]">Member Boutique Access</h2>
+                <p id="modalSubtitle" class="text-gray-500 text-xs sm:text-sm mt-1">Sign in with Email & Password to explore our collection</p>
             </div>
 
             <!-- Error / Status Box -->
-            <div id="authAlert" class="hidden px-3 py-2.5 rounded-lg text-sm mb-4 font-medium"></div>
+            <div id="authAlert" class="hidden px-3.5 py-2.5 rounded-xl text-sm mb-4 font-medium"></div>
 
             <!-- Email / Password Form -->
-            <form id="authForm" class="space-y-4">
+            <form id="authForm" class="space-y-4 relative z-10">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
-                    <input type="email" id="emailInput" required placeholder="damerajona@gmail.com" class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1.5">Email Address</label>
+                    <input type="email" id="emailInput" required placeholder="damerajona@gmail.com" class="w-full px-3.5 py-2.5 bg-white border border-[#C69749]/40 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
-                    <input type="password" id="passwordInput" required minlength="6" placeholder="Minimum 6 characters" class="w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1.5">Password</label>
+                    <input type="password" id="passwordInput" required minlength="6" placeholder="Minimum 6 characters" class="w-full px-3.5 py-2.5 bg-white border border-[#C69749]/40 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
                 </div>
-                <button type="submit" id="submitAuthBtn" class="w-full bg-blue-700 hover:bg-blue-800 active:scale-95 text-white font-semibold py-2.5 rounded-lg shadow transition cursor-pointer">
-                    Login to Enter Store
+                <button type="submit" id="submitAuthBtn" class="w-full gold-btn active:scale-95 text-[#082E23] font-bold py-3 rounded-xl shadow-md transition cursor-pointer tracking-wide">
+                    Enter Grace Mall
                 </button>
             </form>
 
-            <div class="mt-4 text-center">
-                <button type="button" id="toggleModeBtn" class="text-sm text-blue-700 hover:underline font-semibold cursor-pointer">
+            <div class="mt-4 text-center relative z-10">
+                <button type="button" id="toggleModeBtn" class="text-xs sm:text-sm text-[#0F4736] hover:text-[#B88635] underline font-semibold cursor-pointer">
                     First time here? Create Account (Sign Up)
                 </button>
             </div>
 
             <div class="relative my-5">
-                <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-gray-300"></div></div>
-                <div class="relative flex justify-center text-sm"><span class="px-2 bg-white text-gray-500">OR</span></div>
+                <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-[#C69749]/30"></div></div>
+                <div class="relative flex justify-center text-xs"><span class="px-3 bg-[#FFFDF9] text-[#B88635] font-semibold tracking-widest">OR</span></div>
             </div>
 
             <!-- Google Sign-In Button -->
-            <button type="button" id="googleLoginBtn" class="w-full flex items-center justify-center gap-3 bg-white border border-gray-300 hover:bg-gray-50 active:scale-95 text-gray-700 font-semibold py-2.5 rounded-lg shadow-sm transition cursor-pointer">
+            <button type="button" id="googleLoginBtn" class="w-full flex items-center justify-center gap-3 bg-white border border-[#C69749]/40 hover:bg-[#FAF7F2] active:scale-95 text-gray-800 font-semibold py-2.5 rounded-xl shadow-sm transition cursor-pointer text-sm">
                 <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="w-5 h-5">
                 Continue with Google
             </button>
@@ -63,86 +152,155 @@
     </div>
 
     <!-- MAIN WEBSITE CONTENT -->
-    <div id="mainSite" class="hidden">
+    <div id="mainSite" class="hidden min-h-screen flex flex-col">
+        <!-- Top Gold Announcement Ribbon -->
+        <div class="bg-[#051F17] text-[#E6C786] text-[11px] sm:text-xs py-1.5 px-4 text-center tracking-widest uppercase border-b border-[#C69749]/30">
+            ✦ Bridal Silks • Festive Ethnic • Family Fashion — Warangal ✦
+        </div>
+
         <!-- Navbar -->
-        <nav class="bg-white shadow-md sticky top-0 z-40">
+        <nav class="bg-[#082E23]/95 backdrop-blur-md border-b border-[#C69749]/40 sticky top-0 z-40 shadow-lg">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex justify-between h-16 items-center">
-                    <div class="flex items-center space-x-2">
-                        <span class="text-2xl font-extrabold text-amber-500">GRACE</span>
-                        <span class="text-lg font-bold text-blue-900 hidden sm:inline">Shopping Mall WGL</span>
+                <div class="flex justify-between h-16 sm:h-20 items-center">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#C69749] bg-[#0F4736] flex items-center justify-center text-[#E6C786] shadow">
+                            <i class="fas fa-crown text-sm sm:text-base"></i>
+                        </div>
+                        <div>
+                            <span class="font-serif-royal text-xl sm:text-2xl font-extrabold gold-text tracking-wide block leading-none">GRACE</span>
+                            <span class="text-[10px] sm:text-xs font-medium tracking-[0.22em] text-[#E6C786]/90 uppercase">Shopping Mall WGL</span>
+                        </div>
                     </div>
+
                     <div class="flex items-center space-x-2 sm:space-x-3">
-                        <span id="userDisplay" class="text-xs sm:text-sm font-semibold text-blue-900 bg-blue-50 px-3 py-1 rounded-full"></span>
+                        <span id="userDisplay" class="hidden md:inline-block text-xs font-medium text-[#E6C786] bg-[#0F4736] border border-[#C69749]/40 px-3.5 py-1.5 rounded-full"></span>
                         
                         <!-- ADMIN ONLY BUTTON -->
-                        <button type="button" id="openAdminBtn" class="hidden bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-xs sm:text-sm font-bold px-3 py-2 rounded-lg shadow transition cursor-pointer">
+                        <button type="button" id="openAdminBtn" class="hidden gold-btn active:scale-95 text-[#082E23] text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-md transition cursor-pointer">
                             <i class="fas fa-plus-circle mr-1"></i> Admin Panel
                         </button>
 
-                        <button type="button" id="logoutBtn" class="bg-red-500 hover:bg-red-600 active:scale-95 text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 rounded-lg shadow transition cursor-pointer">
-                            Logout
+                        <button type="button" id="logoutBtn" class="bg-transparent border border-[#E6C786]/50 hover:bg-red-900/60 hover:border-red-400 active:scale-95 text-[#FAF7F2] text-xs sm:text-sm font-medium px-3 sm:px-4 py-2 rounded-xl transition cursor-pointer">
+                            <i class="fas fa-sign-out-alt sm:mr-1"></i><span class="hidden sm:inline">Logout</span>
                         </button>
                     </div>
                 </div>
             </div>
         </nav>
 
-        <!-- Hero Banner -->
-        <header class="bg-gradient-to-r from-blue-700 to-blue-900 text-white py-12 px-4 text-center shadow-inner">
-            <h1 class="text-3xl sm:text-5xl font-bold mb-3">Welcome to Grace Shopping Mall</h1>
-            <p class="text-blue-100 text-base sm:text-lg max-w-2xl mx-auto">
-                Premium Ethnic & Casual Wear in Warangal. Browse our latest collection and order directly via WhatsApp.
-            </p>
+        <!-- Decorative Hero Banner -->
+        <header class="relative royal-pattern text-white py-14 sm:py-20 px-4 text-center overflow-hidden border-b-2 border-[#C69749]/50">
+            <!-- Decorative Mandala Glow Ring -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-15">
+                <div class="w-[460px] h-[460px] rounded-full border border-[#E6C786] flex items-center justify-center">
+                    <div class="w-[360px] h-[360px] rounded-full border border-dashed border-[#E6C786] flex items-center justify-center">
+                        <div class="w-[260px] h-[260px] rounded-full border border-[#E6C786]"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative z-10 max-w-3xl mx-auto">
+                <span class="inline-block text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#E6C786] border border-[#C69749]/50 bg-[#0F4736]/70 px-4 py-1 rounded-full mb-4">
+                    ✦ Handpicked Couture & Heritage Weaves ✦
+                </span>
+                <h1 class="font-serif-royal text-3xl sm:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
+                    Timeless Elegance at <span class="gold-text italic">Grace Shopping Mall</span>
+                </h1>
+                <div class="flex items-center justify-center gap-3 my-4">
+                    <span class="h-px w-16 bg-gradient-to-r from-transparent to-[#C69749]"></span>
+                    <i class="fas fa-gem text-[#C69749] text-xs"></i>
+                    <span class="h-px w-16 bg-gradient-to-l from-transparent to-[#C69749]"></span>
+                </div>
+                <p class="text-[#FAF7F2]/85 text-sm sm:text-lg max-w-2xl mx-auto font-light">
+                    Discover exquisite Kanchipuram silks, festive kurtas, designer wear, and kids' couture in Warangal. Tap any outfit to view in full detail or order instantly via WhatsApp.
+                </p>
+            </div>
         </header>
 
         <!-- Main Catalog Section -->
-        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <div class="flex flex-col sm:flex-row justify-between items-center mb-8 gap-4">
-                <h2 class="text-2xl font-bold text-gray-800">Latest Collection</h2>
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-1 w-full">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-5">
+                <div class="text-center md:text-left">
+                    <span class="text-xs uppercase tracking-[0.25em] text-[#B88635] font-semibold">Curated Showcase</span>
+                    <h2 class="font-serif-royal text-2xl sm:text-3xl font-bold text-[#082E23] mt-0.5">Latest Royal Collection</h2>
+                </div>
                 
-                <!-- Category Filters -->
+                <!-- Category Filter Pills -->
                 <div class="flex flex-wrap gap-2 justify-center" id="categoryButtons">
-                    <button type="button" data-cat="All" class="filter-btn bg-blue-700 text-white px-4 py-1.5 rounded-full text-sm font-medium shadow cursor-pointer">All</button>
-                    <button type="button" data-cat="Ethnic Wear" class="filter-btn bg-white text-gray-700 border border-gray-300 hover:bg-gray-100 px-4 py-1.5 rounded-full text-sm font-medium cursor-pointer">Ethnic Wear</button>
-                    <button type="button" data-cat="Men's Fashion" class="filter-btn bg-white text-gray-700 border border-gray-300 hover:bg-gray-100 px-4 py-1.5 rounded-full text-sm font-medium cursor-pointer">Men's Fashion</button>
-                    <button type="button" data-cat="Women's Fashion" class="filter-btn bg-white text-gray-700 border border-gray-300 hover:bg-gray-100 px-4 py-1.5 rounded-full text-sm font-medium cursor-pointer">Women's Fashion</button>
-                    <button type="button" data-cat="Kids Wear" class="filter-btn bg-white text-gray-700 border border-gray-300 hover:bg-gray-100 px-4 py-1.5 rounded-full text-sm font-medium cursor-pointer">Kids Wear</button>
+                    <button type="button" data-cat="All" class="filter-btn bg-[#082E23] text-[#E6C786] border border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow cursor-pointer">All</button>
+                    <button type="button" data-cat="Ethnic Wear" class="filter-btn bg-white text-[#082E23] border border-[#C69749]/40 hover:border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer">Ethnic Wear</button>
+                    <button type="button" data-cat="Men's Fashion" class="filter-btn bg-white text-[#082E23] border border-[#C69749]/40 hover:border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer">Men's Fashion</button>
+                    <button type="button" data-cat="Women's Fashion" class="filter-btn bg-white text-[#082E23] border border-[#C69749]/40 hover:border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer">Women's Fashion</button>
+                    <button type="button" data-cat="Kids Wear" class="filter-btn bg-white text-[#082E23] border border-[#C69749]/40 hover:border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer">Kids Wear</button>
                 </div>
             </div>
 
             <!-- Product Grid -->
-            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                <p class="col-span-full text-center text-gray-500 py-10">Loading catalog...</p>
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-7">
+                <p class="col-span-full text-center text-[#0F4736] py-12 font-medium">Loading royal catalog...</p>
             </div>
         </main>
 
-        <!-- Footer -->
-        <footer class="bg-gray-900 text-gray-300 py-8 mt-16 text-center text-sm">
-            <p class="font-semibold text-white text-base mb-1">Grace Shopping Mall - Warangal</p>
-            <p>Quality Fashion for the Whole Family</p>
+        <!-- Decorative Royal Footer -->
+        <footer class="royal-pattern text-[#FAF7F2]/80 py-10 mt-16 border-t-2 border-[#C69749]/50 text-center text-sm">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#C69749] text-[#E6C786] mb-3">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <p class="font-serif-royal font-bold gold-text text-xl mb-1">Grace Shopping Mall — Warangal</p>
+                <p class="text-xs tracking-widest uppercase text-[#E6C786]/80 mb-4">Celebrating Tradition & Style for Every Generation</p>
+                <div class="flex items-center justify-center gap-2 my-3">
+                    <span class="h-px w-16 bg-[#C69749]/40"></span>
+                    <span class="text-[#C69749] text-xs">◆</span>
+                    <span class="h-px w-16 bg-[#C69749]/40"></span>
+                </div>
+                <p class="text-xs text-[#FAF7F2]/60 mt-2">Direct WhatsApp Concierge: +91 94926 31963</p>
+            </div>
         </footer>
+    </div>
+
+    <!-- FULL-SCREEN PHOTO ZOOM LIGHTBOX MODAL -->
+    <div id="zoomModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+        <div class="relative max-w-2xl w-full bg-[#FFFDF9] border-2 border-[#C69749] rounded-2xl p-3 shadow-2xl">
+            <button type="button" id="closeZoomBtn" class="absolute -top-3 -right-3 bg-[#082E23] text-[#E6C786] border border-[#C69749] w-9 h-9 rounded-full shadow-lg flex items-center justify-center cursor-pointer">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="w-full h-[70vh] bg-[#FAF7F2] rounded-xl flex items-center justify-center overflow-hidden">
+                <img id="zoomImg" src="" alt="Full Outfit Preview" class="max-w-full max-h-full object-contain">
+            </div>
+            <div class="flex justify-between items-center pt-3 px-2">
+                <div>
+                    <h4 id="zoomTitle" class="font-serif-royal font-bold text-lg text-[#082E23]"></h4>
+                    <p id="zoomPrice" class="text-sm font-bold text-[#B88635]"></p>
+                </div>
+                <button type="button" id="zoomWhatsappBtn" class="bg-[#0F4736] hover:bg-[#082E23] text-[#E6C786] border border-[#C69749] text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl flex items-center gap-2 cursor-pointer">
+                    <i class="fab fa-whatsapp text-base text-green-400"></i> Order Now
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- ADMIN ADD-PRODUCT MODAL -->
     <div id="adminModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 relative">
-            <button type="button" id="closeAdminBtn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 text-xl p-1 cursor-pointer">
+        <div class="bg-[#FFFDF9] border-2 border-[#C69749] rounded-2xl shadow-2xl max-w-md w-full p-6 relative">
+            <button type="button" id="closeAdminBtn" class="absolute top-4 right-4 text-gray-400 hover:text-[#082E23] text-xl p-1 cursor-pointer">
                 <i class="fas fa-times"></i>
             </button>
 
-            <h3 class="text-xl font-bold text-blue-900 mb-1"><i class="fas fa-shield-alt text-amber-500 mr-2"></i>Admin: Add New Product</h3>
-            <p class="text-gray-500 text-xs mb-4">Products added here appear live on the store immediately.</p>
+            <h3 class="font-serif-royal text-xl font-bold text-[#082E23] mb-1">
+                <i class="fas fa-crown text-[#C69749] mr-2"></i>Admin: Add Royal Piece
+            </h3>
+            <p class="text-gray-500 text-xs mb-4">Products published here appear live in the boutique catalog immediately.</p>
 
-            <form id="addProductForm" class="space-y-3">
+            <form id="addProductForm" class="space-y-3.5">
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Product Name</label>
-                    <input type="text" id="prodName" required placeholder="e.g. Banarasi Silk Saree" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1">Product Name</label>
+                    <input type="text" id="prodName" required placeholder="e.g. Banarasi Katan Silk Saree" class="w-full px-3 py-2 bg-white border border-[#C69749]/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
-                        <select id="prodCategory" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1">Category</label>
+                        <select id="prodCategory" class="w-full px-3 py-2 bg-white border border-[#C69749]/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
                             <option value="Ethnic Wear">Ethnic Wear</option>
                             <option value="Men's Fashion">Men's Fashion</option>
                             <option value="Women's Fashion">Women's Fashion</option>
@@ -150,15 +308,15 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Price (₹)</label>
-                        <input type="text" id="prodPrice" required placeholder="e.g. ₹1,999" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1">Price (₹)</label>
+                        <input type="text" id="prodPrice" required placeholder="e.g. ₹2,499" class="w-full px-3 py-2 bg-white border border-[#C69749]/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Image URL</label>
-                    <input type="url" id="prodImg" required placeholder="https://..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1">Image URL</label>
+                    <input type="url" id="prodImg" required placeholder="https://files.catbox.moe/..." class="w-full px-3 py-2 bg-white border border-[#C69749]/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
                 </div>
-                <button type="submit" id="saveProdBtn" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-lg shadow transition cursor-pointer mt-2">
+                <button type="submit" id="saveProdBtn" class="w-full gold-btn text-[#082E23] font-bold py-3 rounded-xl shadow-md transition cursor-pointer mt-2">
                     Publish Product to Store
                 </button>
             </form>
@@ -223,8 +381,8 @@
             const box = document.getElementById('authAlert');
             box.textContent = msg;
             box.className = isError
-                ? "bg-red-100 border border-red-400 text-red-700 px-3 py-2.5 rounded-lg text-sm mb-4 font-medium"
-                : "bg-green-100 border border-green-400 text-green-700 px-3 py-2.5 rounded-lg text-sm mb-4 font-medium";
+                ? "bg-red-50 border border-red-300 text-red-800 px-3.5 py-2.5 rounded-xl text-sm mb-4 font-medium"
+                : "bg-emerald-50 border border-emerald-300 text-emerald-900 px-3.5 py-2.5 rounded-xl text-sm mb-4 font-medium";
             box.classList.remove('hidden');
         }
 
@@ -240,18 +398,18 @@
                 return "Google popup was blocked by your mobile browser. Please log in using Email & Password above.";
             }
             if (code === "auth/unauthorized-domain") {
-                return "Domain not authorized in Firebase. Add damerajona-wq.github.io under Firebase Auth > Settings > Authorized domains.";
+                return "Domain not authorized in Firebase. Add damerajona-wq.github.io under Firebase Auth - Settings - Authorized domains.";
             }
             return (error.message || "Login failed").replace("Firebase: ", "");
         }
 
         document.getElementById('toggleModeBtn').addEventListener('click', () => {
             isSignUpMode = !isSignUpMode;
-            document.getElementById('modalTitle').textContent = isSignUpMode ? "Create Store Account" : "Store Login";
+            document.getElementById('modalTitle').textContent = isSignUpMode ? "Create Member Account" : "Member Boutique Access";
             document.getElementById('modalSubtitle').textContent = isSignUpMode
                 ? "Enter your email and create a 6+ character password"
-                : "Sign in with Email & Password to enter";
-            document.getElementById('submitAuthBtn').textContent = isSignUpMode ? "Sign Up & Enter Store" : "Login to Enter Store";
+                : "Sign in with Email & Password to explore our collection";
+            document.getElementById('submitAuthBtn').textContent = isSignUpMode ? "Sign Up & Enter Store" : "Enter Grace Mall";
             document.getElementById('toggleModeBtn').textContent = isSignUpMode
                 ? "Already have an account? Back to Login"
                 : "First time here? Create Account (Sign Up)";
@@ -265,6 +423,21 @@
             document.getElementById('adminModal').classList.add('hidden');
         });
 
+        // Full-Screen Photo Lightbox Controls
+        window.openZoomModal = function(imgSrc, title, price) {
+            document.getElementById('zoomImg').src = imgSrc;
+            document.getElementById('zoomTitle').textContent = title;
+            document.getElementById('zoomPrice').textContent = price;
+            document.getElementById('zoomWhatsappBtn').onclick = () => orderViaWhatsApp(title, price);
+            document.getElementById('zoomModal').classList.remove('hidden');
+        };
+        document.getElementById('closeZoomBtn').addEventListener('click', () => {
+            document.getElementById('zoomModal').classList.add('hidden');
+        });
+        document.getElementById('zoomModal').addEventListener('click', (e) => {
+            if (e.target.id === 'zoomModal') document.getElementById('zoomModal').classList.add('hidden');
+        });
+
         function renderProducts() {
             const grid = document.getElementById('productGrid');
             const sourceList = liveProducts.length > 0 ? liveProducts : defaultProducts;
@@ -273,7 +446,7 @@
                 : sourceList.filter(p => (p.category || "").toLowerCase() === currentCategory.toLowerCase());
 
             if (filtered.length === 0) {
-                grid.innerHTML = `<p class="col-span-full text-center text-gray-500 py-10">No products in this category yet.</p>`;
+                grid.innerHTML = `<p class="col-span-full text-center text-gray-500 py-12">No products in this category yet.</p>`;
                 return;
             }
 
@@ -283,23 +456,36 @@
                 const displayPrice = rawPrice.startsWith("₹") ? rawPrice : `₹${rawPrice}`;
                 const title = item.name || "Untitled Product";
                 const cat = item.category || "Collection";
+                const safeTitle = title.replace(/'/g, "\\'");
 
                 return `
-                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition flex flex-col relative">
+                <div class="card-luxury rounded-2xl overflow-hidden flex flex-col relative group">
                     ${isAdminUser && !item.isDefault ? `
-                        <button type="button" onclick="deleteProduct('${item.id}')" title="Delete Product" class="absolute top-2 right-2 bg-red-600 hover:bg-red-700 text-white w-8 h-8 rounded-full shadow flex items-center justify-center cursor-pointer">
+                        <button type="button" onclick="deleteProduct('${item.id}')" title="Delete Product" class="absolute top-3 right-3 z-20 bg-red-600 hover:bg-red-700 text-white w-8 h-8 rounded-full shadow-md flex items-center justify-center cursor-pointer">
                             <i class="fas fa-trash text-xs"></i>
                         </button>
                     ` : ''}
-                    <img src="${imgSrc}" alt="${title}" class="w-full h-60 object-cover">
-                    <div class="p-4 flex-1 flex flex-col justify-between">
+
+                    <!-- Full-Outfit Uncropped Showcase (Tap to Zoom) -->
+                    <div onclick="openZoomModal('${imgSrc}', '${safeTitle}', '${displayPrice}')" class="relative w-full h-80 bg-[#F6F1E7] flex items-center justify-center overflow-hidden p-3 cursor-zoom-in border-b border-[#C69749]/20">
+                        <img src="${imgSrc}" alt="${title}" class="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105">
+                        <span class="absolute bottom-2.5 right-2.5 bg-[#082E23]/80 text-[#E6C786] text-[10px] px-2.5 py-1 rounded-full backdrop-blur-sm opacity-90">
+                            <i class="fas fa-search-plus mr-1"></i> Full View
+                        </span>
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col justify-between">
                         <div>
-                            <span class="text-xs font-semibold text-amber-600 uppercase">${cat}</span>
-                            <h3 class="text-lg font-bold text-gray-800 mt-1">${title}</h3>
-                            <p class="text-blue-800 font-extrabold text-lg mt-1">${displayPrice}</p>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-semibold tracking-wider text-[#B88635] uppercase">${cat}</span>
+                                <span class="text-[#C69749] text-[10px]">✦</span>
+                            </div>
+                            <h3 class="font-serif-royal text-lg font-bold text-[#082E23] mt-1 leading-snug">${title}</h3>
+                            <p class="text-[#0F4736] font-bold text-xl mt-2">${displayPrice}</p>
                         </div>
-                        <button type="button" onclick="orderViaWhatsApp('${title.replace(/'/g, "\\'")}', '${displayPrice}')" class="mt-4 w-full bg-green-600 hover:bg-green-700 active:scale-95 text-white font-semibold py-2 rounded-lg flex items-center justify-center gap-2 transition cursor-pointer">
-                            <i class="fab fa-whatsapp text-lg"></i> Order on WhatsApp
+
+                        <button type="button" onclick="orderViaWhatsApp('${safeTitle}', '${displayPrice}')" class="mt-4 w-full bg-[#082E23] hover:bg-[#0F4736] active:scale-95 text-[#E6C786] border border-[#C69749]/60 font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 shadow-sm transition cursor-pointer text-sm">
+                            <i class="fab fa-whatsapp text-lg text-green-400"></i> Order on WhatsApp
                         </button>
                     </div>
                 </div>
@@ -310,9 +496,9 @@
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.className = "filter-btn bg-white text-gray-700 border border-gray-300 hover:bg-gray-100 px-4 py-1.5 rounded-full text-sm font-medium cursor-pointer";
+                    b.className = "filter-btn bg-white text-[#082E23] border border-[#C69749]/40 hover:border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer";
                 });
-                btn.className = "filter-btn bg-blue-700 text-white px-4 py-1.5 rounded-full text-sm font-medium shadow cursor-pointer";
+                btn.className = "filter-btn bg-[#082E23] text-[#E6C786] border border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow cursor-pointer";
                 currentCategory = btn.getAttribute('data-cat');
                 renderProducts();
             });
@@ -384,10 +570,10 @@
 
                 if (isAdminUser) {
                     openAdminBtn.classList.remove('hidden');
-                    userDisplay.textContent = `Admin: ${user.displayName || email.split('@')[0]}`;
+                    userDisplay.textContent = `👑 Admin: ${user.displayName || email.split('@')[0]}`;
                 } else {
                     openAdminBtn.classList.add('hidden');
-                    userDisplay.textContent = `Hi, ${user.displayName || email.split('@')[0]}`;
+                    userDisplay.textContent = `Welcome, ${user.displayName || email.split('@')[0]}`;
                 }
 
                 subscribeToProducts();
@@ -417,7 +603,7 @@
                 showAlert(formatFirebaseError(error));
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.textContent = isSignUpMode ? "Sign Up & Enter Store" : "Login to Enter Store";
+                submitBtn.textContent = isSignUpMode ? "Sign Up & Enter Store" : "Enter Grace Mall";
             }
         });
 
