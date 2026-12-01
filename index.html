@@ -64,8 +64,93 @@
 </head>
 <body class="antialiased selection:bg-amber-200 selection:text-emerald-950">
 
-    <!-- MAIN WEBSITE CONTENT -->
-    <div id="mainSite" class="min-h-screen flex flex-col">
+    <!-- ========================================================= -->
+    <!-- FULL-SCREEN MANDATORY LOGIN GATE (FIRST SCREEN ON VISIT)  -->
+    <!-- ========================================================= -->
+    <div id="loginGate" class="fixed inset-0 z-50 royal-pattern flex items-center justify-center p-4 overflow-y-auto">
+        <div class="relative bg-[#FFFDF9] border-2 border-[#C69749] rounded-3xl shadow-2xl max-w-md w-full p-7 sm:p-8 overflow-hidden">
+            
+            <!-- Decorative Gold Corner Filigrees -->
+            <svg class="w-12 h-12 text-[#C69749]/60 absolute top-2.5 left-2.5 pointer-events-none" viewBox="0 0 64 64" fill="none">
+                <path d="M4 36V12C4 7.58172 7.58172 4 12 4H36" stroke="currentColor" stroke-width="2"/>
+                <path d="M10 28V14C10 11.7909 11.7909 10 14 10H28" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+            </svg>
+            <svg class="w-12 h-12 text-[#C69749]/60 absolute top-2.5 right-2.5 rotate-90 pointer-events-none" viewBox="0 0 64 64" fill="none">
+                <path d="M4 36V12C4 7.58172 7.58172 4 12 4H36" stroke="currentColor" stroke-width="2"/>
+                <path d="M10 28V14C10 11.7909 11.7909 10 14 10H28" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+            </svg>
+            <svg class="w-12 h-12 text-[#C69749]/60 absolute bottom-2.5 left-2.5 -rotate-90 pointer-events-none" viewBox="0 0 64 64" fill="none">
+                <path d="M4 36V12C4 7.58172 7.58172 4 12 4H36" stroke="currentColor" stroke-width="2"/>
+                <path d="M10 28V14C10 11.7909 11.7909 10 14 10H28" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+            </svg>
+            <svg class="w-12 h-12 text-[#C69749]/60 absolute bottom-2.5 right-2.5 rotate-180 pointer-events-none" viewBox="0 0 64 64" fill="none">
+                <path d="M4 36V12C4 7.58172 7.58172 4 12 4H36" stroke="currentColor" stroke-width="2"/>
+                <path d="M10 28V14C10 11.7909 11.7909 10 14 10H28" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+            </svg>
+
+            <!-- Brand Logo & Title -->
+            <div class="text-center mb-5 relative z-10">
+                <div class="mx-auto w-20 h-20 rounded-2xl border-2 border-[#C69749] bg-[#082E23] overflow-hidden shadow-lg mb-3 flex items-center justify-center">
+                    <img src="logo.png" alt="Grace Shopping Mall WGL" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span style="display:none" class="w-full h-full items-center justify-center text-[#E6C786]"><i class="fas fa-crown text-2xl"></i></span>
+                </div>
+                <div>
+                    <span class="font-serif-royal text-3xl font-extrabold tracking-wide text-[#082E23]">GRACE</span>
+                    <span class="block text-[11px] uppercase tracking-[0.28em] font-semibold text-[#B88635] mt-0.5">Shopping Mall • Warangal</span>
+                </div>
+
+                <div class="flex items-center justify-center gap-2 my-3">
+                    <span class="h-px w-12 bg-gradient-to-r from-transparent to-[#C69749]"></span>
+                    <span class="text-[#C69749] text-xs">◆</span>
+                    <span class="h-px w-12 bg-gradient-to-l from-transparent to-[#C69749]"></span>
+                </div>
+
+                <h2 id="modalTitle" class="font-serif-royal text-xl sm:text-2xl font-bold text-[#082E23]">Sign In to Enter Store</h2>
+                <p id="modalSubtitle" class="text-gray-500 text-xs sm:text-sm mt-1">Please log in or create an account to view our collection</p>
+            </div>
+
+            <div id="authAlert" class="hidden px-3.5 py-2.5 rounded-xl text-sm mb-4 font-medium"></div>
+
+            <form id="authForm" class="space-y-4 relative z-10">
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1.5">Email Address</label>
+                    <input type="email" id="emailInput" required placeholder="Enter your email address" class="w-full px-3.5 py-2.5 bg-white border border-[#C69749]/40 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1.5">Password</label>
+                    <input type="password" id="passwordInput" required minlength="6" placeholder="Minimum 6 characters" class="w-full px-3.5 py-2.5 bg-white border border-[#C69749]/40 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
+                </div>
+                <button type="submit" id="submitAuthBtn" class="w-full gold-btn active:scale-95 text-[#082E23] font-bold py-3 rounded-xl shadow-md transition cursor-pointer tracking-wide">
+                    Login & Enter Home Page
+                </button>
+            </form>
+
+            <div class="mt-4 text-center relative z-10">
+                <button type="button" id="toggleModeBtn" class="text-xs sm:text-sm text-[#0F4736] hover:text-[#B88635] underline font-semibold cursor-pointer">
+                    New customer? Create Account (Sign Up)
+                </button>
+            </div>
+
+            <div class="relative my-5">
+                <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-[#C69749]/30"></div></div>
+                <div class="relative flex justify-center text-xs"><span class="px-3 bg-[#FFFDF9] text-[#B88635] font-semibold tracking-widest">OR</span></div>
+            </div>
+
+            <button type="button" id="googleLoginBtn" class="w-full flex items-center justify-center gap-3 bg-white border border-[#C69749]/40 hover:bg-[#FAF7F2] active:scale-95 text-gray-800 font-semibold py-2.5 rounded-xl shadow-sm transition cursor-pointer text-sm">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="w-5 h-5">
+                Continue with Google
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MAIN HOME PAGE (HIDDEN UNTIL USER LOGS IN)                -->
+    <!-- ========================================================= -->
+    <div id="mainSite" class="hidden min-h-screen flex flex-col">
         <!-- Top Gold Announcement Ribbon -->
         <div id="topAnnouncementBar" class="bg-[#051F17] text-[#E6C786] text-[11px] sm:text-xs py-1.5 px-4 text-center tracking-widest uppercase border-b border-[#C69749]/30">
             ✦ 300+ Royal Designs • Party Wear • Night Wear • Ethnic • Men • Women • Kids — Warangal ✦
@@ -89,7 +174,7 @@
                     <div class="flex items-center space-x-2 sm:space-x-3">
                         <span id="userDisplay" class="hidden lg:inline-block text-xs font-medium text-[#E6C786] bg-[#0F4736] border border-[#C69749]/40 px-3.5 py-1.5 rounded-full"></span>
 
-                        <!-- MY ORDERS / TRACK ORDER BUTTON (For Customers) -->
+                        <!-- MY ORDERS / TRACK ORDER BUTTON -->
                         <button type="button" id="openMyOrdersBtn" class="bg-[#0F4736] hover:bg-[#145C46] active:scale-95 text-[#E6C786] border border-[#C69749]/60 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl shadow transition cursor-pointer flex items-center gap-1.5">
                             <i class="fas fa-box-open text-[#C69749]"></i>
                             <span>My Orders</span>
@@ -103,14 +188,9 @@
                             <span id="adminOrderAlertBadge" class="hidden bg-red-600 text-white text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">0</span>
                         </button>
 
-                        <!-- LOGIN BUTTON -->
-                        <button type="button" id="openLoginBtn" class="gold-btn active:scale-95 text-[#082E23] text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-md transition cursor-pointer">
-                            <i class="fas fa-user-shield mr-1"></i> Login
-                        </button>
-
                         <!-- LOGOUT BUTTON -->
-                        <button type="button" id="logoutBtn" class="hidden bg-transparent border border-[#E6C786]/50 hover:bg-red-900/60 hover:border-red-400 active:scale-95 text-[#FAF7F2] text-xs sm:text-sm font-medium px-3 py-2 rounded-xl transition cursor-pointer">
-                            <i class="fas fa-sign-out-alt"></i>
+                        <button type="button" id="logoutBtn" class="bg-transparent border border-[#E6C786]/50 hover:bg-red-900/60 hover:border-red-400 active:scale-95 text-[#FAF7F2] text-xs sm:text-sm font-medium px-3 py-2 rounded-xl transition cursor-pointer flex items-center gap-1.5">
+                            <i class="fas fa-sign-out-alt"></i><span class="hidden sm:inline">Logout</span>
                         </button>
                     </div>
                 </div>
@@ -225,7 +305,6 @@
     <!-- ========================================================= -->
     <div id="checkoutModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
         <div class="bg-[#FFFDF9] border-2 border-[#C69749] rounded-3xl shadow-2xl max-w-xl w-full overflow-hidden my-auto">
-            <!-- Header -->
             <div class="royal-pattern px-6 py-4 flex justify-between items-center border-b border-[#C69749]/50">
                 <div class="flex items-center gap-2.5">
                     <i class="fas fa-shopping-bag text-[#E6C786] text-lg"></i>
@@ -241,7 +320,6 @@
 
             <!-- STEP 1: ADDRESS, DELIVERY DATE & CONFIRM -->
             <div id="checkoutFormStep" class="p-5 sm:p-6 max-h-[78vh] overflow-y-auto">
-                <!-- Selected Product Summary Banner -->
                 <div class="flex items-center gap-3.5 bg-[#F6F1E7] p-3 rounded-2xl border border-[#C69749]/40 mb-5">
                     <img id="chkProdImg" src="" alt="Product" class="w-16 h-20 object-contain bg-white rounded-xl border border-[#C69749]/30 p-1 shrink-0">
                     <div class="flex-1 min-w-0">
@@ -356,7 +434,6 @@
             </div>
 
             <div class="p-5 sm:p-6 max-h-[75vh] overflow-y-auto">
-                <!-- Lookup by Phone or Order ID -->
                 <div class="flex gap-2 mb-5">
                     <input type="text" id="trackLookupInput" placeholder="Enter your Mobile Number or Order ID (e.g. GSM-...) to find orders" class="flex-1 px-3.5 py-2 bg-white border border-[#C69749]/50 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#C69749]">
                     <button type="button" id="trackLookupBtn" class="gold-btn text-[#082E23] font-bold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer shrink-0">
@@ -368,56 +445,6 @@
                     <p class="text-center text-gray-500 text-sm py-8">No orders found yet. Tap <strong>Buy Now</strong> on any outfit to place an order!</p>
                 </div>
             </div>
-        </div>
-    </div>
-
-    <!-- ROYAL LOGIN / ADMIN MODAL -->
-    <div id="loginModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
-        <div class="relative bg-[#FFFDF9] border-2 border-[#C69749] rounded-3xl shadow-2xl max-w-md w-full p-7 sm:p-8 overflow-hidden">
-            <button type="button" id="closeLoginBtn" class="absolute top-4 right-4 z-20 text-gray-500 hover:text-[#082E23] text-xl p-1 cursor-pointer">
-                <i class="fas fa-times"></i>
-            </button>
-
-            <div class="text-center mb-5 relative z-10">
-                <div class="mx-auto w-16 h-16 rounded-2xl border-2 border-[#C69749] bg-[#082E23] overflow-hidden shadow-md mb-2.5 flex items-center justify-center">
-                    <img src="logo.png" alt="Grace Shopping Mall WGL" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <span style="display:none" class="w-full h-full items-center justify-center text-[#E6C786]"><i class="fas fa-crown text-xl"></i></span>
-                </div>
-                <h2 id="modalTitle" class="font-serif-royal text-2xl font-bold text-[#082E23]">Member & Admin Login</h2>
-                <p id="modalSubtitle" class="text-gray-500 text-xs sm:text-sm mt-1">Sign in with Email & Password or Google</p>
-            </div>
-
-            <div id="authAlert" class="hidden px-3.5 py-2.5 rounded-xl text-sm mb-4 font-medium"></div>
-
-            <form id="authForm" class="space-y-4 relative z-10">
-                <div>
-                    <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1.5">Email Address</label>
-                    <input type="email" id="emailInput" required placeholder="damerajona@gmail.com" class="w-full px-3.5 py-2.5 bg-white border border-[#C69749]/40 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1.5">Password</label>
-                    <input type="password" id="passwordInput" required minlength="6" placeholder="Minimum 6 characters" class="w-full px-3.5 py-2.5 bg-white border border-[#C69749]/40 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
-                </div>
-                <button type="submit" id="submitAuthBtn" class="w-full gold-btn active:scale-95 text-[#082E23] font-bold py-3 rounded-xl shadow-md transition cursor-pointer tracking-wide">
-                    Sign In
-                </button>
-            </form>
-
-            <div class="mt-4 text-center relative z-10">
-                <button type="button" id="toggleModeBtn" class="text-xs sm:text-sm text-[#0F4736] hover:text-[#B88635] underline font-semibold cursor-pointer">
-                    First time here? Create Account (Sign Up)
-                </button>
-            </div>
-
-            <div class="relative my-5">
-                <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-[#C69749]/30"></div></div>
-                <div class="relative flex justify-center text-xs"><span class="px-3 bg-[#FFFDF9] text-[#B88635] font-semibold tracking-widest">OR</span></div>
-            </div>
-
-            <button type="button" id="googleLoginBtn" class="w-full flex items-center justify-center gap-3 bg-white border border-[#C69749]/40 hover:bg-[#FAF7F2] active:scale-95 text-gray-800 font-semibold py-2.5 rounded-xl shadow-sm transition cursor-pointer text-sm">
-                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="w-5 h-5">
-                Continue with Google
-            </button>
         </div>
     </div>
 
@@ -454,7 +481,6 @@
     <div id="adminModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
         <div class="bg-[#FFFDF9] border-2 border-[#C69749] rounded-3xl shadow-2xl max-w-5xl w-full overflow-hidden my-auto">
             
-            <!-- Modal Header -->
             <div class="royal-pattern px-6 py-4 flex justify-between items-center border-b border-[#C69749]/50">
                 <div class="flex items-center gap-3">
                     <div class="w-9 h-9 rounded-xl border border-[#C69749] bg-[#0F4736] flex items-center justify-center text-[#E6C786]">
@@ -705,6 +731,7 @@
 
         let isSignUpMode = false;
         let isAdminUser = false;
+        let hasSubscribedData = false;
         let currentCategory = "All";
         let searchQuery = "";
         let sortOrder = "featured";
@@ -714,7 +741,6 @@
         let activeCheckoutProduct = null;
         let lastPlacedOrderData = null;
 
-        // Local Saved Order IDs for instant customer tracking on this device
         function getSavedLocalOrderIds() {
             try {
                 return JSON.parse(localStorage.getItem("gsm_my_orders") || "[]");
@@ -859,19 +885,33 @@
         function formatFirebaseError(error) {
             const code = error.code || "";
             if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
-                return "Wrong password or account not created yet. Tap 'Create Account (Sign Up)' below if this is your first time.";
+                return "Wrong password or account not created yet. Tap 'New customer? Create Account (Sign Up)' below if this is your first time.";
             }
             if (code === "auth/email-already-in-use") {
-                return "This email already has an account. Switch to Login and enter your password.";
+                return "This email already has an account. Switch back to Login and enter your password.";
             }
             if (code === "auth/popup-closed-by-user" || code === "auth/popup-blocked") {
-                return "Google popup was blocked on mobile. Please sign in using Email & Password above.";
+                return "Google popup was blocked by your browser. Please log in using Email & Password above.";
             }
             if (code === "auth/unauthorized-domain") {
                 return "Add damerajona-wq.github.io under Firebase Console > Authentication > Settings > Authorized domains.";
             }
             return (error.message || "Login failed").replace("Firebase: ", "");
         }
+
+        // Toggle Login vs Sign Up on the Mandatory Login Gate
+        document.getElementById('toggleModeBtn').addEventListener('click', () => {
+            isSignUpMode = !isSignUpMode;
+            document.getElementById('modalTitle').textContent = isSignUpMode ? "Create Member Account" : "Sign In to Enter Store";
+            document.getElementById('modalSubtitle').textContent = isSignUpMode
+                ? "Enter your email and create a 6+ character password to enter"
+                : "Please log in or create an account to view our collection";
+            document.getElementById('submitAuthBtn').textContent = isSignUpMode ? "Create Account & Enter Home Page" : "Login & Enter Home Page";
+            document.getElementById('toggleModeBtn').textContent = isSignUpMode
+                ? "Already have an account? Back to Login"
+                : "New customer? Create Account (Sign Up)";
+            document.getElementById('authAlert').classList.add('hidden');
+        });
 
         // =========================================================
         // FLIPKART-STYLE BUY NOW CHECKOUT FLOW
@@ -880,962 +920,3 @@
             const combined = [...liveProducts, ...catalogSeedProducts];
             const item = combined.find(p => p.id === productId);
             if (!item) return;
-
-            activeCheckoutProduct = item;
-            const imgSrc = item.img || (Array.isArray(item.images) && item.images[0]) || "logo.png";
-            const unitPrice = parseNumericPrice(item.price);
-
-            document.getElementById('chkProdImg').src = imgSrc;
-            document.getElementById('chkProdCat').textContent = item.category || "Royal Collection";
-            document.getElementById('chkProdName').textContent = item.name || "Outfit";
-            document.getElementById('chkProdPrice').textContent = formatRupees(unitPrice);
-
-            // Populate size options
-            const sizeSelect = document.getElementById('custSize');
-            const sizeParts = String(item.sizes || "S, M, L, XL").split(",").map(s => s.trim()).filter(Boolean);
-            sizeSelect.innerHTML = sizeParts.map(s => `<option value="${s}">${s}</option>`).join('');
-
-            // Set default delivery date to Tomorrow (min = Tomorrow)
-            const tomorrow = new Date();
-            tomorrow.setDate(tomorrow.getDate() + 1);
-            const yyyy = tomorrow.getFullYear();
-            const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
-            const dd = String(tomorrow.getDate()).padStart(2, '0');
-            const minDateStr = `${yyyy}-${mm}-${dd}`;
-            const dateInput = document.getElementById('custDeliveryDate');
-            dateInput.min = minDateStr;
-            dateInput.value = minDateStr;
-
-            // Pre-fill saved customer info if available
-            const savedProfile = JSON.parse(localStorage.getItem("gsm_cust_profile") || "{}");
-            if (savedProfile.name) document.getElementById('custName').value = savedProfile.name;
-            if (savedProfile.phone) document.getElementById('custPhone').value = savedProfile.phone;
-            if (savedProfile.address) document.getElementById('custAddress').value = savedProfile.address;
-
-            document.getElementById('custQty').value = "1";
-            document.getElementById('chkTotalDisplay').textContent = `Total: ${formatRupees(unitPrice)}`;
-
-            document.getElementById('checkoutFormStep').classList.remove('hidden');
-            document.getElementById('checkoutSuccessStep').classList.add('hidden');
-            document.getElementById('checkoutModal').classList.remove('hidden');
-        };
-
-        document.getElementById('custQty').addEventListener('change', () => {
-            if (!activeCheckoutProduct) return;
-            const qty = parseInt(document.getElementById('custQty').value || "1", 10);
-            const total = parseNumericPrice(activeCheckoutProduct.price) * qty;
-            document.getElementById('chkTotalDisplay').textContent = `Total: ${formatRupees(total)}`;
-        });
-
-        document.getElementById('closeCheckoutBtn').addEventListener('click', () => {
-            document.getElementById('checkoutModal').classList.add('hidden');
-        });
-
-        // Send Email Notification to damerajona@gmail.com via FormSubmit AJAX
-        async function sendAdminEmailNotification(orderObj) {
-            try {
-                await fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Accept": "application/json"
-                    },
-                    body: JSON.stringify({
-                        _subject: `🛍️ New Order ${orderObj.orderCode} — ${orderObj.productName} (${orderObj.totalFormatted})`,
-                        _template: "table",
-                        _captcha: "false",
-                        Order_ID: orderObj.orderCode,
-                        Product: `${orderObj.productName} (${orderObj.category})`,
-                        Size_And_Qty: `Size: ${orderObj.size} | Qty: ${orderObj.qty}`,
-                        Total_Amount: orderObj.totalFormatted,
-                        Customer_Name: orderObj.customerName,
-                        Customer_Phone: orderObj.customerPhone,
-                        Delivery_Address: orderObj.deliveryAddress,
-                        Delivery_Date: `${orderObj.deliveryDate} (${orderObj.timeSlot})`,
-                        Order_Status: orderObj.status
-                    })
-                });
-            } catch (err) {
-                console.warn("Email relay notice:", err.message);
-            }
-        }
-
-        // Confirm & Submit Order
-        document.getElementById('placeOrderForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!activeCheckoutProduct) return;
-
-            const btn = document.getElementById('confirmOrderBtn');
-            btn.disabled = true;
-            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Confirming Order...`;
-
-            const customerName = document.getElementById('custName').value.trim();
-            const customerPhone = document.getElementById('custPhone').value.trim();
-            const size = document.getElementById('custSize').value;
-            const qty = parseInt(document.getElementById('custQty').value || "1", 10);
-            const deliveryAddress = document.getElementById('custAddress').value.trim();
-            const deliveryDate = document.getElementById('custDeliveryDate').value;
-            const timeSlot = document.getElementById('custTimeSlot').value;
-
-            const unitPrice = parseNumericPrice(activeCheckoutProduct.price);
-            const totalAmount = unitPrice * qty;
-            const totalFormatted = formatRupees(totalAmount);
-            const orderCode = "GSM-" + Math.floor(100000 + Math.random() * 900000);
-
-            // Save customer details locally for convenience
-            localStorage.setItem("gsm_cust_profile", JSON.stringify({
-                name: customerName,
-                phone: customerPhone,
-                address: deliveryAddress
-            }));
-
-            const orderPayload = {
-                orderCode,
-                productId: activeCheckoutProduct.id,
-                productName: activeCheckoutProduct.name,
-                productImg: activeCheckoutProduct.img || "logo.png",
-                category: activeCheckoutProduct.category || "Collection",
-                size,
-                qty,
-                unitPrice,
-                totalAmount,
-                totalFormatted,
-                customerName,
-                customerPhone,
-                customerEmail: auth.currentUser ? (auth.currentUser.email || "") : "",
-                deliveryAddress,
-                deliveryDate,
-                timeSlot,
-                status: "Ordered",
-                createdAt: serverTimestamp(),
-                createdTimeStr: new Date().toLocaleString('en-IN')
-            };
-
-            try {
-                await addDoc(collection(db, "orders"), orderPayload);
-                saveLocalOrderId(orderCode);
-                lastPlacedOrderData = orderPayload;
-
-                // Fire email notification to damerajona@gmail.com
-                sendAdminEmailNotification(orderPayload);
-
-                // Show Confirmed Screen
-                document.getElementById('confirmedOrderId').textContent = orderCode;
-                document.getElementById('confirmedDeliveryInfo').textContent = `${deliveryDate} (${timeSlot})`;
-                document.getElementById('confirmedAmountInfo').textContent = `${totalFormatted} (Pay on Delivery)`;
-
-                document.getElementById('checkoutFormStep').classList.add('hidden');
-                document.getElementById('checkoutSuccessStep').classList.remove('hidden');
-            } catch (err) {
-                alert("Could not save order to Firestore: " + err.message + "\n\nPlease make sure Firestore Rules allow creating orders.");
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = `<i class="fas fa-check-circle"></i> Confirm Order`;
-            }
-        });
-
-        document.getElementById('trackNewlyPlacedBtn').addEventListener('click', () => {
-            document.getElementById('checkoutModal').classList.add('hidden');
-            openMyOrdersModal();
-        });
-
-        document.getElementById('sendOrderWaCopyBtn').addEventListener('click', () => {
-            if (!lastPlacedOrderData) return;
-            const o = lastPlacedOrderData;
-            const text = encodeURIComponent(
-                `Hello Grace Shopping Mall WGL! I have confirmed my order:\n` +
-                `*Order ID:* ${o.orderCode}\n` +
-                `*Product:* ${o.productName} (Size: ${o.size}, Qty: ${o.qty})\n` +
-                `*Total:* ${o.totalFormatted}\n` +
-                `*Name:* ${o.customerName}\n` +
-                `*Address:* ${o.deliveryAddress}\n` +
-                `*Delivery Date:* ${o.deliveryDate} (${o.timeSlot})`
-            );
-            window.open(`https://wa.me/${activeWhatsappNumber}?text=${text}`, '_blank');
-        });
-
-        // =========================================================
-        // CUSTOMER LIVE ORDER TRACKER ("MY ORDERS")
-        // =========================================================
-        function buildFlipkartProgressStepper(currentStatus) {
-            const activeIdx = Math.max(0, ORDER_STAGES.indexOf(currentStatus));
-            return `
-            <div class="mt-4 pt-3 border-t border-gray-100">
-                <div class="grid grid-cols-6 gap-1 text-center">
-                    ${ORDER_STAGES.map((stage, idx) => {
-                        const completed = idx <= activeIdx;
-                        const isCurrent = idx === activeIdx;
-                        return `
-                        <div class="flex flex-col items-center">
-                            <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-bold border-2 ${
-                                completed
-                                    ? 'bg-emerald-700 border-emerald-700 text-white shadow-sm'
-                                    : 'bg-gray-100 border-gray-300 text-gray-400'
-                            } ${isCurrent ? 'ring-4 ring-amber-300/70' : ''}">
-                                ${completed ? '<i class="fas fa-check"></i>' : (idx + 1)}
-                            </div>
-                            <span class="text-[9px] sm:text-[10px] leading-tight mt-1.5 font-semibold ${
-                                completed ? 'text-[#082E23]' : 'text-gray-400'
-                            }">${stage}</span>
-                        </div>
-                        `;
-                    }).join('')}
-                </div>
-            </div>
-            `;
-        }
-
-        function renderCustomerOrders(filterTerm = "") {
-            const container = document.getElementById('myOrdersContainer');
-            const savedIds = getSavedLocalOrderIds();
-            const savedProfile = JSON.parse(localStorage.getItem("gsm_cust_profile") || "{}");
-            const userEmail = auth.currentUser ? (auth.currentUser.email || "").toLowerCase() : "";
-
-            let matched = allOrders.filter(o => {
-                if (filterTerm.trim() !== "") {
-                    const q = filterTerm.trim().toLowerCase();
-                    return (o.orderCode || "").toLowerCase().includes(q) ||
-                           (o.customerPhone || "").toLowerCase().includes(q);
-                }
-                return savedIds.includes(o.orderCode) ||
-                       (savedProfile.phone && o.customerPhone === savedProfile.phone) ||
-                       (userEmail && (o.customerEmail || "").toLowerCase() === userEmail);
-            });
-
-            // Update badge count
-            const badge = document.getElementById('myOrdersBadge');
-            if (matched.length > 0) {
-                badge.textContent = matched.length;
-                badge.classList.remove('hidden');
-            } else {
-                badge.classList.add('hidden');
-            }
-
-            if (matched.length === 0) {
-                container.innerHTML = `<p class="text-center text-gray-500 text-sm py-8">No orders matched. Enter your Mobile Number or Order ID above, or tap <strong>Buy Now</strong> on any product.</p>`;
-                return;
-            }
-
-            container.innerHTML = matched.map(o => `
-                <div class="bg-white border border-[#C69749]/40 rounded-2xl p-4 shadow-sm">
-                    <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2 pb-3 border-b border-gray-100">
-                        <div>
-                            <span class="text-xs font-extrabold text-[#082E23] bg-[#F6F1E7] px-2.5 py-1 rounded-lg border border-[#C69749]/40">${o.orderCode}</span>
-                            <span class="text-[11px] text-gray-400 ml-2">${o.createdTimeStr || ""}</span>
-                        </div>
-                        <span class="text-xs font-bold px-3 py-1 rounded-full self-start sm:self-auto ${
-                            o.status === 'Delivered' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'
-                        }">Status: ${o.status || 'Ordered'}</span>
-                    </div>
-
-                    <div class="flex items-center gap-3.5 mt-3">
-                        <img src="${o.productImg || 'logo.png'}" class="w-16 h-20 object-contain bg-[#FAF7F2] rounded-xl border border-[#C69749]/20 p-1 shrink-0">
-                        <div class="flex-1 min-w-0">
-                            <h4 class="font-serif-royal font-bold text-sm sm:text-base text-[#082E23]">${o.productName}</h4>
-                            <p class="text-xs text-gray-600">Size: <strong>${o.size}</strong> • Qty: <strong>${o.qty}</strong> • Total: <strong class="text-[#0F4736]">${o.totalFormatted}</strong></p>
-                            <p class="text-xs text-gray-500 mt-0.5"><i class="fas fa-calendar-check text-[#B88635] mr-1"></i>Delivery: <strong>${o.deliveryDate}</strong> (${o.timeSlot || ""})</p>
-                            <p class="text-[11px] text-gray-500 truncate mt-0.5"><i class="fas fa-map-marker-alt text-red-500 mr-1"></i>${o.deliveryAddress}</p>
-                        </div>
-                    </div>
-
-                    ${buildFlipkartProgressStepper(o.status || "Ordered")}
-                </div>
-            `).join('');
-        }
-
-        function openMyOrdersModal() {
-            renderCustomerOrders(document.getElementById('trackLookupInput').value);
-            document.getElementById('myOrdersModal').classList.remove('hidden');
-        }
-        document.getElementById('openMyOrdersBtn').addEventListener('click', openMyOrdersModal);
-        document.getElementById('closeMyOrdersBtn').addEventListener('click', () => {
-            document.getElementById('myOrdersModal').classList.add('hidden');
-        });
-        document.getElementById('trackLookupBtn').addEventListener('click', () => {
-            renderCustomerOrders(document.getElementById('trackLookupInput').value);
-        });
-
-        // =========================================================
-        // ADMIN ORDER MANAGEMENT PIPELINE
-        // =========================================================
-        window.updateOrderStatusAdmin = async function(docId, newStatus) {
-            if (!isAdminUser) return;
-            try {
-                await updateDoc(doc(db, "orders", docId), {
-                    status: newStatus,
-                    updatedAt: serverTimestamp()
-                });
-            } catch (err) {
-                alert("Error updating order status: " + err.message);
-            }
-        };
-
-        window.deleteOrderAdmin = async function(docId) {
-            if (!isAdminUser) return;
-            if (confirm("Remove this order record permanently?")) {
-                await deleteDoc(doc(db, "orders", docId));
-            }
-        };
-
-        function renderAdminOrdersPanel() {
-            const container = document.getElementById('adminOrdersListContainer');
-            const filterVal = document.getElementById('adminOrderStatusFilter').value;
-
-            const activeOrders = allOrders.filter(o => o.status !== "Delivered");
-            document.getElementById('statOrdersTotal').textContent = allOrders.length;
-            document.getElementById('statOrdersActive').textContent = activeOrders.length;
-            document.getElementById('tabOrdersBadge').textContent = allOrders.length;
-
-            const alertBadge = document.getElementById('adminOrderAlertBadge');
-            if (activeOrders.length > 0 && isAdminUser) {
-                alertBadge.textContent = activeOrders.length;
-                alertBadge.classList.remove('hidden');
-            } else {
-                alertBadge.classList.add('hidden');
-            }
-
-            const list = filterVal === "ALL"
-                ? allOrders
-                : allOrders.filter(o => (o.status || "Ordered") === filterVal);
-
-            if (list.length === 0) {
-                container.innerHTML = `<p class="text-center text-gray-400 py-10 text-sm">No orders in this status filter.</p>`;
-                return;
-            }
-
-            container.innerHTML = list.map(o => {
-                const currentStatus = o.status || "Ordered";
-                const idx = ORDER_STAGES.indexOf(currentStatus);
-                const nextStage = idx >= 0 && idx < ORDER_STAGES.length - 1 ? ORDER_STAGES[idx + 1] : null;
-                const cleanWaPhone = String(o.customerPhone || "").replace(/[^0-9]/g, "");
-                const waCustomerMsg = encodeURIComponent(
-                    `Hello ${o.customerName}, update from *Grace Shopping Mall WGL*:\nYour order *${o.orderCode}* (${o.productName}) status is now: *${currentStatus}*.\nScheduled Delivery: ${o.deliveryDate}.`
-                );
-
-                return `
-                <div class="bg-white border border-[#C69749]/40 rounded-2xl p-4 shadow-sm">
-                    <div class="flex flex-col md:flex-row justify-between gap-4">
-                        <!-- Order & Customer Details -->
-                        <div class="flex gap-3.5">
-                            <img src="${o.productImg || 'logo.png'}" class="w-16 h-20 object-contain bg-[#FAF7F2] rounded-xl border border-[#C69749]/20 p-1 shrink-0">
-                            <div class="space-y-1 text-xs">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="font-extrabold text-[#082E23] bg-[#F6F1E7] px-2 py-0.5 rounded border border-[#C69749]/40">${o.orderCode}</span>
-                                    <span class="text-gray-400">${o.createdTimeStr || ""}</span>
-                                </div>
-                                <h5 class="font-serif-royal font-bold text-sm sm:text-base text-[#082E23]">${o.productName}</h5>
-                                <p class="text-gray-700">Size: <strong>${o.size}</strong> | Qty: <strong>${o.qty}</strong> | Total: <strong class="text-emerald-800">${o.totalFormatted}</strong></p>
-                                <p class="text-gray-800"><i class="fas fa-user text-[#B88635] mr-1"></i><strong>${o.customerName}</strong> — <a href="tel:${o.customerPhone}" class="underline font-semibold text-blue-700">${o.customerPhone}</a></p>
-                                <p class="text-gray-600"><i class="fas fa-map-marker-alt text-red-500 mr-1"></i>${o.deliveryAddress}</p>
-                                <p class="text-emerald-900 font-semibold"><i class="fas fa-calendar-alt text-[#B88635] mr-1"></i>Delivery Date: ${o.deliveryDate} (${o.timeSlot || ""})</p>
-                            </div>
-                        </div>
-
-                        <!-- Admin Status Workflow Controls -->
-                        <div class="flex flex-col justify-between gap-2 md:w-64 shrink-0 bg-[#FAF7F2] p-3 rounded-xl border border-[#C69749]/30">
-                            <div>
-                                <label class="block text-[10px] uppercase tracking-wider font-bold text-gray-500 mb-1">Update Order Status</label>
-                                <select onchange="updateOrderStatusAdmin('${o.id}', this.value)" class="w-full px-2.5 py-1.5 bg-white border border-[#C69749] rounded-lg text-xs font-bold text-[#082E23] cursor-pointer">
-                                    ${ORDER_STAGES.map(st => `<option value="${st}" ${st === currentStatus ? 'selected' : ''}>${st}</option>`).join('')}
-                                </select>
-                            </div>
-
-                            ${nextStage ? `
-                                <button type="button" onclick="updateOrderStatusAdmin('${o.id}', '${nextStage}')" class="w-full gold-btn text-[#082E23] font-bold py-1.5 px-3 rounded-lg text-xs shadow-sm cursor-pointer">
-                                    Move to: ${nextStage} →
-                                </button>
-                            ` : `
-                                <div class="text-center text-xs font-bold text-emerald-700 py-1 bg-emerald-100 rounded-lg">
-                                    ✓ Completed & Delivered
-                                </div>
-                            `}
-
-                            <div class="flex gap-1.5 pt-1">
-                                <a href="https://wa.me/${cleanWaPhone.length === 10 ? '91' + cleanWaPhone : cleanWaPhone}?text=${waCustomerMsg}" target="_blank" class="flex-1 bg-green-600 hover:bg-green-700 text-white text-center font-semibold py-1.5 rounded-lg text-[11px]">
-                                    <i class="fab fa-whatsapp mr-1"></i>Notify Buyer
-                                </a>
-                                <button type="button" onclick="deleteOrderAdmin('${o.id}')" title="Delete Order" class="bg-red-100 hover:bg-red-600 text-red-700 hover:text-white px-2.5 py-1.5 rounded-lg text-xs cursor-pointer">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                `;
-            }).join('');
-        }
-
-        document.getElementById('adminOrderStatusFilter').addEventListener('change', renderAdminOrdersPanel);
-
-        // =========================================================
-        // LOGIN, ADMIN TABS, PRODUCT FORM & CATALOG RENDERING
-        // =========================================================
-        document.getElementById('openLoginBtn').addEventListener('click', () => {
-            document.getElementById('authAlert').classList.add('hidden');
-            document.getElementById('loginModal').classList.remove('hidden');
-        });
-        document.getElementById('closeLoginBtn').addEventListener('click', () => {
-            document.getElementById('loginModal').classList.add('hidden');
-        });
-        document.getElementById('loginModal').addEventListener('click', (e) => {
-            if (e.target.id === 'loginModal') document.getElementById('loginModal').classList.add('hidden');
-        });
-
-        document.getElementById('toggleModeBtn').addEventListener('click', () => {
-            isSignUpMode = !isSignUpMode;
-            document.getElementById('modalTitle').textContent = isSignUpMode ? "Create Member Account" : "Member & Admin Login";
-            document.getElementById('modalSubtitle').textContent = isSignUpMode
-                ? "Enter your email and create a 6+ character password"
-                : "Sign in with Email & Password or Google";
-            document.getElementById('submitAuthBtn').textContent = isSignUpMode ? "Create Account & Sign In" : "Sign In";
-            document.getElementById('toggleModeBtn').textContent = isSignUpMode
-                ? "Already have an account? Back to Login"
-                : "First time here? Create Account (Sign Up)";
-            document.getElementById('authAlert').classList.add('hidden');
-        });
-
-        function switchAdminTab(tabId) {
-            document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
-            document.getElementById(tabId).classList.remove('hidden');
-            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-                if (btn.getAttribute('data-admin-tab') === tabId) {
-                    btn.className = "admin-tab-btn border-b-2 border-[#082E23] text-[#082E23] font-bold text-xs sm:text-sm px-4 py-2.5 cursor-pointer whitespace-nowrap";
-                } else {
-                    btn.className = "admin-tab-btn border-b-2 border-transparent text-gray-500 hover:text-[#082E23] font-semibold text-xs sm:text-sm px-4 py-2.5 cursor-pointer whitespace-nowrap";
-                }
-            });
-        }
-        document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-            btn.addEventListener('click', () => switchAdminTab(btn.getAttribute('data-admin-tab')));
-        });
-
-        function resetAdminProductForm() {
-            document.getElementById('editProdId').value = "";
-            document.getElementById('addProductForm').reset();
-            document.getElementById('prodSizes').value = "S, M, L, XL, XXL";
-            document.getElementById('prodStock').value = "true";
-            document.getElementById('adminImgPreview').src = "logo.png";
-            document.getElementById('tabFormLabel').textContent = "Add / Edit Product";
-            document.getElementById('saveProdBtn').textContent = "Publish Product";
-        }
-
-        document.getElementById('openAdminBtn').addEventListener('click', () => {
-            switchAdminTab('tabCustomerOrders');
-            renderAdminOrdersPanel();
-            updateAdminDashboardStats();
-            renderAdminInventoryTable();
-            document.getElementById('adminModal').classList.remove('hidden');
-        });
-        document.getElementById('resetFormBtn').addEventListener('click', resetAdminProductForm);
-        document.getElementById('closeAdminBtn').addEventListener('click', () => {
-            document.getElementById('adminModal').classList.add('hidden');
-        });
-
-        document.getElementById('prodImg').addEventListener('input', (e) => {
-            const url = e.target.value.trim();
-            document.getElementById('adminImgPreview').src = url || "logo.png";
-        });
-
-        window.openEditModal = function(docId) {
-            if (!isAdminUser) return;
-            const item = liveProducts.find(p => p.id === docId);
-            if (!item) return;
-
-            document.getElementById('editProdId').value = item.id;
-            document.getElementById('prodName').value = item.name || "";
-            document.getElementById('prodPrice').value = parseNumericPrice(item.price) || item.price || "";
-            document.getElementById('prodMrp').value = item.mrp ? (parseNumericPrice(item.mrp) || item.mrp) : "";
-            document.getElementById('prodSizes').value = item.sizes || "S, M, L, XL";
-            document.getElementById('prodStock').value = item.inStock === false ? "false" : "true";
-            document.getElementById('prodFeatured').checked = Boolean(item.featured);
-
-            const imgUrl = item.img || (Array.isArray(item.images) && item.images[0]) || "";
-            document.getElementById('prodImg').value = imgUrl;
-            document.getElementById('adminImgPreview').src = imgUrl || "logo.png";
-
-            const catSelect = document.getElementById('prodCategory');
-            const matchedOption = Array.from(catSelect.options).find(opt => opt.value.toLowerCase() === (item.category || "").toLowerCase());
-            if (matchedOption) catSelect.value = matchedOption.value;
-
-            document.getElementById('tabFormLabel').textContent = "Editing Outfit";
-            document.getElementById('saveProdBtn').textContent = "Save Changes";
-            switchAdminTab('tabProductForm');
-            document.getElementById('adminModal').classList.remove('hidden');
-        };
-
-        window.toggleStockStatus = async function(docId, currentInStock) {
-            if (!isAdminUser) return;
-            try {
-                await updateDoc(doc(db, "products", docId), { inStock: !currentInStock });
-            } catch (err) {
-                alert("Error updating stock: " + err.message);
-            }
-        };
-
-        function updateAdminDashboardStats() {
-            const liveCount = liveProducts.length;
-            document.getElementById('statLiveCount').textContent = liveCount;
-            document.getElementById('statTotalStoreCount').textContent = liveCount + catalogSeedProducts.length;
-            document.getElementById('tabInvBadge').textContent = liveCount;
-        }
-
-        function renderAdminInventoryTable() {
-            const tbody = document.getElementById('adminInventoryTbody');
-            const q = (document.getElementById('adminInvSearch').value || "").toLowerCase();
-            const list = q
-                ? liveProducts.filter(p => (p.name || "").toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q))
-                : liveProducts;
-
-            if (list.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-gray-400">No matching uploaded products found.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = list.map(item => {
-                const imgSrc = item.img || (Array.isArray(item.images) && item.images[0]) || "logo.png";
-                const inStock = item.inStock !== false;
-                return `
-                <tr class="hover:bg-[#FAF7F2]">
-                    <td class="py-2.5 px-3 flex items-center gap-2.5">
-                        <img src="${imgSrc}" class="w-10 h-10 rounded-lg object-contain bg-[#F6F1E7] border border-[#C69749]/30 shrink-0">
-                        <div>
-                            <p class="font-semibold text-[#082E23] line-clamp-1">${item.name || "Untitled"}</p>
-                            <span class="text-[10px] text-gray-400">Sizes: ${item.sizes || "Standard"}</span>
-                        </div>
-                    </td>
-                    <td class="py-2.5 px-3 text-xs font-medium text-[#B88635]">${item.category || "Collection"}</td>
-                    <td class="py-2.5 px-3 font-bold text-[#082E23]">${formatRupees(item.price)}</td>
-                    <td class="py-2.5 px-3">
-                        <button type="button" onclick="toggleStockStatus('${item.id}', ${inStock})" class="px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer ${inStock ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}">
-                            ${inStock ? '● In Stock' : '● Sold Out'}
-                        </button>
-                    </td>
-                    <td class="py-2.5 px-3 text-right space-x-1.5 whitespace-nowrap">
-                        <button type="button" onclick="openEditModal('${item.id}')" class="bg-amber-400 hover:bg-amber-500 text-[#082E23] px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">
-                            <i class="fas fa-pen"></i> Edit
-                        </button>
-                        <button type="button" onclick="deleteProduct('${item.id}')" class="bg-red-600 hover:bg-red-700 text-white px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">
-                            <i class="fas fa-trash"></i>
-                        </button>
-                    </td>
-                </tr>
-                `;
-            }).join('');
-        }
-
-        document.getElementById('adminInvSearch').addEventListener('input', renderAdminInventoryTable);
-
-        // Full-Screen Photo Lightbox
-        window.openZoomModal = function(productId) {
-            const combined = [...liveProducts, ...catalogSeedProducts];
-            const item = combined.find(p => p.id === productId);
-            if (!item) return;
-
-            const imgSrc = item.img || (Array.isArray(item.images) && item.images[0]) || "logo.png";
-            const title = item.name || "Outfit";
-            const price = formatRupees(item.price);
-            const sizes = item.sizes || "S, M, L, XL";
-            const inStock = item.inStock !== false;
-
-            document.getElementById('zoomImg').src = imgSrc;
-            document.getElementById('zoomTitle').textContent = title;
-            document.getElementById('zoomMeta').textContent = `Sizes: ${sizes} • ${inStock ? 'Available in Store' : 'Currently Sold Out'}`;
-            document.getElementById('zoomPrice').textContent = price;
-
-            const buyBtn = document.getElementById('zoomBuyNowBtn');
-            const waBtn = document.getElementById('zoomWhatsappBtn');
-            if (inStock) {
-                buyBtn.disabled = false;
-                buyBtn.onclick = () => {
-                    document.getElementById('zoomModal').classList.add('hidden');
-                    openBuyCheckout(productId);
-                };
-                waBtn.onclick = () => orderViaWhatsApp(title, price);
-            } else {
-                buyBtn.disabled = true;
-            }
-            document.getElementById('zoomModal').classList.remove('hidden');
-        };
-        document.getElementById('closeZoomBtn').addEventListener('click', () => {
-            document.getElementById('zoomModal').classList.add('hidden');
-        });
-        document.getElementById('zoomModal').addEventListener('click', (e) => {
-            if (e.target.id === 'zoomModal') document.getElementById('zoomModal').classList.add('hidden');
-        });
-
-        function updateCategoryPillCounts(combinedList) {
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                const cat = btn.getAttribute('data-cat');
-                const count = cat === "All"
-                    ? combinedList.length
-                    : combinedList.filter(p => (p.category || "").toLowerCase() === cat.toLowerCase()).length;
-                btn.textContent = `${cat} (${count})`;
-            });
-        }
-
-        function renderProducts() {
-            const grid = document.getElementById('productGrid');
-            const heading = document.getElementById('sectionHeading');
-            const paginationBar = document.getElementById('paginationBar');
-            const showingCountText = document.getElementById('showingCountText');
-            const loadMoreBtn = document.getElementById('loadMoreBtn');
-            const showAllBtn = document.getElementById('showAllBtn');
-
-            const combinedList = [...liveProducts, ...catalogSeedProducts];
-            updateCategoryPillCounts(combinedList);
-
-            let filtered = currentCategory === "All"
-                ? [...combinedList]
-                : combinedList.filter(p => (p.category || "").toLowerCase() === currentCategory.toLowerCase());
-
-            if (searchQuery.trim() !== "") {
-                const q = searchQuery.toLowerCase();
-                filtered = filtered.filter(p =>
-                    (p.name || "").toLowerCase().includes(q) ||
-                    (p.category || "").toLowerCase().includes(q)
-                );
-            }
-
-            if (sortOrder === "price-low") {
-                filtered.sort((a, b) => parseNumericPrice(a.price) - parseNumericPrice(b.price));
-            } else if (sortOrder === "price-high") {
-                filtered.sort((a, b) => parseNumericPrice(b.price) - parseNumericPrice(a.price));
-            } else {
-                filtered.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-            }
-
-            heading.textContent = currentCategory === "All"
-                ? `All Collections (${filtered.length} Pieces)`
-                : `${currentCategory} (${filtered.length} Pieces)`;
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `<p class="col-span-full text-center text-gray-500 py-12">No matching outfits found.</p>`;
-                paginationBar.classList.add('hidden');
-                return;
-            }
-
-            const visibleItems = filtered.slice(0, visibleLimit);
-
-            if (visibleItems.length < filtered.length) {
-                paginationBar.classList.remove('hidden');
-                showingCountText.textContent = `Showing ${visibleItems.length} of ${filtered.length} outfits`;
-                loadMoreBtn.classList.remove('hidden');
-                showAllBtn.classList.remove('hidden');
-            } else {
-                paginationBar.classList.remove('hidden');
-                showingCountText.textContent = `Showing all ${filtered.length} outfits in this section`;
-                loadMoreBtn.classList.add('hidden');
-                showAllBtn.classList.add('hidden');
-            }
-
-            grid.innerHTML = visibleItems.map(item => {
-                const imgSrc = item.img || (Array.isArray(item.images) && item.images[0]) || "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&q=80";
-                const priceNum = parseNumericPrice(item.price);
-                const mrpNum = parseNumericPrice(item.mrp);
-                const displayPrice = formatRupees(item.price);
-                const hasDiscount = mrpNum > priceNum && priceNum > 0;
-                const discountPct = hasDiscount ? Math.round(((mrpNum - priceNum) / mrpNum) * 100) : 0;
-
-                const title = item.name || "Untitled Product";
-                const cat = item.category || "Collection";
-                const sizes = item.sizes || "S, M, L, XL";
-                const inStock = item.inStock !== false;
-                const safeTitle = title.replace(/'/g, "\\'");
-
-                return `
-                <div class="card-luxury rounded-2xl overflow-hidden flex flex-col relative group ${!inStock ? 'opacity-85' : ''}">
-                    <!-- Top Left Badges -->
-                    <div class="absolute top-3 left-3 z-20 flex flex-col gap-1.5 pointer-events-none">
-                        ${!inStock ? `<span class="bg-red-600 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow">Sold Out</span>` : ''}
-                        ${item.featured ? `<span class="bg-[#082E23] text-[#E6C786] border border-[#C69749] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow">👑 Bestseller</span>` : ''}
-                        ${hasDiscount && inStock ? `<span class="bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow">${discountPct}% OFF</span>` : ''}
-                    </div>
-
-                    <!-- Admin Quick Action Buttons -->
-                    ${isAdminUser && !item.isDefault ? `
-                        <div class="absolute top-3 right-3 z-20 flex items-center gap-1.5">
-                            <button type="button" onclick="toggleStockStatus('${item.id}', ${inStock})" title="${inStock ? 'Mark Sold Out' : 'Mark In Stock'}" class="${inStock ? 'bg-emerald-700 hover:bg-emerald-800 text-white' : 'bg-gray-700 hover:bg-gray-800 text-amber-300'} w-8 h-8 rounded-full shadow-md flex items-center justify-center cursor-pointer">
-                                <i class="fas ${inStock ? 'fa-check' : 'fa-ban'} text-xs"></i>
-                            </button>
-                            <button type="button" onclick="openEditModal('${item.id}')" title="Edit Name, Price & Sizes" class="bg-amber-400 hover:bg-amber-500 text-[#082E23] w-8 h-8 rounded-full shadow-md flex items-center justify-center cursor-pointer">
-                                <i class="fas fa-pen text-xs"></i>
-                            </button>
-                            <button type="button" onclick="deleteProduct('${item.id}')" title="Delete Product" class="bg-red-600 hover:bg-red-700 text-white w-8 h-8 rounded-full shadow-md flex items-center justify-center cursor-pointer">
-                                <i class="fas fa-trash text-xs"></i>
-                            </button>
-                        </div>
-                    ` : ''}
-
-                    <!-- Full-Outfit Uncropped Showcase -->
-                    <div onclick="openZoomModal('${item.id}')" class="relative w-full h-80 bg-[#F6F1E7] flex items-center justify-center overflow-hidden p-3 cursor-zoom-in border-b border-[#C69749]/20">
-                        <img src="${imgSrc}" alt="${title}" loading="lazy" class="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105 ${!inStock ? 'grayscale-[40%]' : ''}">
-                        <span class="absolute bottom-2.5 right-2.5 bg-[#082E23]/80 text-[#E6C786] text-[10px] px-2.5 py-1 rounded-full backdrop-blur-sm opacity-90">
-                            <i class="fas fa-search-plus mr-1"></i> Full View
-                        </span>
-                    </div>
-
-                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-[11px] font-semibold tracking-wider text-[#B88635] uppercase">${cat}</span>
-                                <span class="text-[10px] text-gray-500 font-medium">${sizes}</span>
-                            </div>
-                            <h3 class="font-serif-royal text-base sm:text-lg font-bold text-[#082E23] mt-1 leading-snug">${title}</h3>
-                            <div class="flex items-baseline gap-2 mt-2">
-                                <p class="text-[#0F4736] font-bold text-xl">${displayPrice}</p>
-                                ${hasDiscount ? `<span class="text-xs text-gray-400 line-through">${formatRupees(item.mrp)}</span>` : ''}
-                            </div>
-                        </div>
-
-                        ${inStock ? `
-                            <div class="mt-4 grid grid-cols-2 gap-2">
-                                <button type="button" onclick="openBuyCheckout('${item.id}')" class="gold-btn active:scale-95 text-[#082E23] font-extrabold py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition cursor-pointer text-xs sm:text-sm">
-                                    <i class="fas fa-bolt"></i> Buy Now
-                                </button>
-                                <button type="button" onclick="orderViaWhatsApp('${safeTitle}', '${displayPrice}')" class="bg-[#082E23] hover:bg-[#0F4736] active:scale-95 text-[#E6C786] border border-[#C69749]/60 font-semibold py-2.5 px-2 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition cursor-pointer text-xs sm:text-sm">
-                                    <i class="fab fa-whatsapp text-base text-green-400"></i> WhatsApp
-                                </button>
-                            </div>
-                        ` : `
-                            <button type="button" disabled class="mt-4 w-full bg-gray-200 text-gray-500 font-semibold py-2.5 rounded-xl text-sm cursor-not-allowed">
-                                Out of Stock
-                            </button>
-                        `}
-                    </div>
-                </div>
-                `;
-            }).join('');
-        }
-
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.className = "filter-btn bg-white text-[#082E23] border border-[#C69749]/40 hover:border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer";
-                });
-                btn.className = "filter-btn bg-[#082E23] text-[#E6C786] border border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow cursor-pointer";
-                currentCategory = btn.getAttribute('data-cat');
-                visibleLimit = currentCategory === "All" ? 24 : 50;
-                renderProducts();
-            });
-        });
-
-        document.getElementById('searchInput').addEventListener('input', (e) => {
-            searchQuery = e.target.value;
-            visibleLimit = 50;
-            renderProducts();
-        });
-
-        document.getElementById('sortSelect').addEventListener('change', (e) => {
-            sortOrder = e.target.value;
-            renderProducts();
-        });
-
-        document.getElementById('loadMoreBtn').addEventListener('click', () => {
-            visibleLimit += 24;
-            renderProducts();
-        });
-        document.getElementById('showAllBtn').addEventListener('click', () => {
-            visibleLimit = 500;
-            renderProducts();
-        });
-
-        window.orderViaWhatsApp = function(productName, price) {
-            const text = encodeURIComponent(`Hello Grace Shopping Mall WGL! I want to order:\n*Product:* ${productName}\n*Price:* ${price}`);
-            window.open(`https://wa.me/${activeWhatsappNumber}?text=${text}`, '_blank');
-        };
-
-        document.getElementById('addProductForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!isAdminUser) return alert("Unauthorized: Admin access only.");
-
-            const saveBtn = document.getElementById('saveProdBtn');
-            const editId = document.getElementById('editProdId').value.trim();
-            saveBtn.disabled = true;
-            saveBtn.textContent = editId ? "Saving..." : "Publishing...";
-
-            const payload = {
-                name: document.getElementById('prodName').value.trim(),
-                category: document.getElementById('prodCategory').value,
-                price: formatRupees(document.getElementById('prodPrice').value.trim()),
-                mrp: document.getElementById('prodMrp').value.trim() ? formatRupees(document.getElementById('prodMrp').value.trim()) : "",
-                sizes: document.getElementById('prodSizes').value.trim() || "S, M, L, XL",
-                inStock: document.getElementById('prodStock').value === "true",
-                featured: document.getElementById('prodFeatured').checked,
-                img: document.getElementById('prodImg').value.trim()
-            };
-
-            try {
-                if (editId) {
-                    await updateDoc(doc(db, "products", editId), payload);
-                } else {
-                    payload.createdAt = serverTimestamp();
-                    await addDoc(collection(db, "products"), payload);
-                }
-                resetAdminProductForm();
-                document.getElementById('adminModal').classList.add('hidden');
-            } catch (err) {
-                alert("Firestore Error: " + err.message);
-            } finally {
-                saveBtn.disabled = false;
-                saveBtn.textContent = editId ? "Save Changes" : "Publish Product";
-            }
-        });
-
-        document.getElementById('storeSettingsForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!isAdminUser) return;
-            const btn = document.getElementById('saveSettingsBtn');
-            btn.disabled = true;
-            btn.textContent = "Saving...";
-            try {
-                await setDoc(doc(db, "settings", "storeConfig"), {
-                    announcement: document.getElementById('settingAnnouncement').value.trim(),
-                    whatsapp: document.getElementById('settingWhatsapp').value.trim().replace(/[^0-9]/g, "")
-                }, { merge: true });
-                alert("Store banner & WhatsApp settings updated live!");
-            } catch (err) {
-                alert("Error saving settings: " + err.message);
-            } finally {
-                btn.disabled = false;
-                btn.textContent = "Save Store Settings Live";
-            }
-        });
-
-        window.deleteProduct = async function(docId) {
-            if (!isAdminUser) return;
-            if (confirm("Delete this product permanently from the store?")) {
-                await deleteDoc(doc(db, "products", docId));
-            }
-        };
-
-        function subscribeToStoreData() {
-            // Products listener
-            onSnapshot(collection(db, "products"), (snapshot) => {
-                liveProducts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-                updateAdminDashboardStats();
-                renderAdminInventoryTable();
-                renderProducts();
-            }, (err) => {
-                console.warn("Firestore products read fallback:", err.message);
-                renderProducts();
-            });
-
-            // Live Orders listener (for Admin Dashboard + Customer Order Tracking)
-            onSnapshot(collection(db, "orders"), (snapshot) => {
-                allOrders = snapshot.docs
-                    .map(d => ({ id: d.id, ...d.data() }))
-                    .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-                renderAdminOrdersPanel();
-                renderCustomerOrders(document.getElementById('trackLookupInput').value);
-            }, (err) => {
-                console.warn("Firestore orders read fallback:", err.message);
-            });
-
-            // Store settings listener
-            onSnapshot(doc(db, "settings", "storeConfig"), (snap) => {
-                if (snap.exists()) {
-                    const data = snap.data();
-                    if (data.announcement) {
-                        document.getElementById('topAnnouncementBar').textContent = data.announcement;
-                        document.getElementById('settingAnnouncement').value = data.announcement;
-                    }
-                    if (data.whatsapp) {
-                        activeWhatsappNumber = data.whatsapp;
-                        document.getElementById('settingWhatsapp').value = data.whatsapp;
-                        document.getElementById('footerWhatsappText').textContent = `Direct WhatsApp Concierge: +${data.whatsapp}`;
-                    }
-                }
-            });
-        }
-
-        function applySignedInState(email) {
-            const cleanEmail = (email || "").toLowerCase();
-            isAdminUser = cleanEmail === ADMIN_EMAIL.toLowerCase();
-
-            document.getElementById('loginModal').classList.add('hidden');
-            document.getElementById('openLoginBtn').classList.add('hidden');
-            document.getElementById('logoutBtn').classList.remove('hidden');
-
-            const userDisplay = document.getElementById('userDisplay');
-            const openAdminBtn = document.getElementById('openAdminBtn');
-
-            if (isAdminUser) {
-                openAdminBtn.classList.remove('hidden');
-                userDisplay.textContent = `👑 Admin: ${cleanEmail.split('@')[0]}`;
-            } else {
-                openAdminBtn.classList.add('hidden');
-                userDisplay.textContent = `Welcome, ${cleanEmail.split('@')[0]}`;
-            }
-            renderAdminOrdersPanel();
-            renderCustomerOrders();
-            renderProducts();
-        }
-
-        getRedirectResult(auth).then((result) => {
-            if (result && result.user) {
-                applySignedInState(result.user.email);
-            }
-        }).catch((err) => {
-            document.getElementById('loginModal').classList.remove('hidden');
-            showAlert(formatFirebaseError(err));
-        });
-
-        renderProducts();
-        subscribeToStoreData();
-
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                applySignedInState(user.email);
-            } else {
-                isAdminUser = false;
-                document.getElementById('openAdminBtn').classList.add('hidden');
-                document.getElementById('logoutBtn').classList.add('hidden');
-                document.getElementById('openLoginBtn').classList.remove('hidden');
-                document.getElementById('userDisplay').textContent = "";
-                renderAdminOrdersPanel();
-                renderCustomerOrders();
-                renderProducts();
-            }
-        });
-
-        document.getElementById('authForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const email = document.getElementById('emailInput').value.trim();
-            const password = document.getElementById('passwordInput').value;
-            const submitBtn = document.getElementById('submitAuthBtn');
-            submitBtn.disabled = true;
-            submitBtn.textContent = "Please wait...";
-
-            try {
-                if (isSignUpMode) {
-                    await createUserWithEmailAndPassword(auth, email, password);
-                } else {
-                    await signInWithEmailAndPassword(auth, email, password);
-                }
-            } catch (error) {
-                showAlert(formatFirebaseError(error));
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = isSignUpMode ? "Create Account & Sign In" : "Sign In";
-            }
-        });
-
-        document.getElementById('googleLoginBtn').addEventListener('click', async () => {
-            const provider = new GoogleAuthProvider();
-            try {
-                await signInWithPopup(auth, provider);
-            } catch (error) {
-                if (error.code === 'auth/popup-blocked' || error.code === 'auth/operation-not-supported-in-this-environment') {
-                    await signInWithRedirect(auth, provider);
-                } else {
-                    showAlert(formatFirebaseError(error));
-                }
-            }
-        });
-
-        document.getElementById('logoutBtn').addEventListener('click', async () => {
-            await signOut(auth);
-        });
-    </script>
-</body>
-</html>
