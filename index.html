@@ -105,7 +105,7 @@
                 </div>
 
                 <h2 id="modalTitle" class="font-serif-royal text-2xl font-bold text-[#082E23]">Member Boutique Access</h2>
-                <p id="modalSubtitle" class="text-gray-500 text-xs sm:text-sm mt-1">Sign in with Email & Password to explore our collection</p>
+                <p id="modalSubtitle" class="text-gray-500 text-xs sm:text-sm mt-1">Sign in with Email & Password to explore 300+ outfits</p>
             </div>
 
             <div id="authAlert" class="hidden px-3.5 py-2.5 rounded-xl text-sm mb-4 font-medium"></div>
@@ -147,7 +147,7 @@
     <div id="mainSite" class="hidden min-h-screen flex flex-col">
         <!-- Top Gold Announcement Ribbon -->
         <div class="bg-[#051F17] text-[#E6C786] text-[11px] sm:text-xs py-1.5 px-4 text-center tracking-widest uppercase border-b border-[#C69749]/30">
-            ✦ Bridal Silks • Party Wear • Night Wear • Family Fashion — Warangal ✦
+            ✦ 300+ Royal Designs • Party Wear • Night Wear • Ethnic • Men • Women • Kids — Warangal ✦
         </div>
 
         <!-- Navbar -->
@@ -181,7 +181,7 @@
         </nav>
 
         <!-- Decorative Hero Banner -->
-        <header class="relative royal-pattern text-white py-14 sm:py-20 px-4 text-center overflow-hidden border-b-2 border-[#C69749]/50">
+        <header class="relative royal-pattern text-white py-12 sm:py-16 px-4 text-center overflow-hidden border-b-2 border-[#C69749]/50">
             <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-15">
                 <div class="w-[460px] h-[460px] rounded-full border border-[#E6C786] flex items-center justify-center">
                     <div class="w-[360px] h-[360px] rounded-full border border-dashed border-[#E6C786] flex items-center justify-center">
@@ -192,45 +192,65 @@
 
             <div class="relative z-10 max-w-3xl mx-auto">
                 <span class="inline-block text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#E6C786] border border-[#C69749]/50 bg-[#0F4736]/70 px-4 py-1 rounded-full mb-4">
-                    ✦ Handpicked Couture & Comfort Wear ✦
+                    ✦ 50 Exclusive Pieces in Every Category ✦
                 </span>
-                <h1 class="font-serif-royal text-3xl sm:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
+                <h1 class="font-serif-royal text-3xl sm:text-5xl font-bold mb-3 leading-tight">
                     Timeless Elegance at <span class="gold-text italic">Grace Shopping Mall</span>
                 </h1>
-                <div class="flex items-center justify-center gap-3 my-4">
+                <div class="flex items-center justify-center gap-3 my-3">
                     <span class="h-px w-16 bg-gradient-to-r from-transparent to-[#C69749]"></span>
                     <i class="fas fa-gem text-[#C69749] text-xs"></i>
                     <span class="h-px w-16 bg-gradient-to-l from-transparent to-[#C69749]"></span>
                 </div>
-                <p class="text-[#FAF7F2]/85 text-sm sm:text-lg max-w-2xl mx-auto font-light">
-                    Explore our exclusive Party Wear, Night Wear, Ethnic Silks, Men's, Women's & Kids' collections in Warangal. Tap any outfit for a full-screen view or order directly via WhatsApp.
+                <p class="text-[#FAF7F2]/85 text-sm sm:text-base max-w-2xl mx-auto font-light">
+                    Browse 50 curated designs each in Party Wear, Night Wear, Ethnic Wear, Men's Fashion, Women's Fashion & Kids Wear. Tap any outfit for a full view or order directly via WhatsApp.
                 </p>
             </div>
         </header>
 
         <!-- Main Catalog Section -->
-        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-1 w-full">
-            <div class="flex flex-col lg:flex-row justify-between items-center mb-10 gap-5">
-                <div class="text-center lg:text-left">
-                    <span class="text-xs uppercase tracking-[0.25em] text-[#B88635] font-semibold">Curated Showcase</span>
-                    <h2 class="font-serif-royal text-2xl sm:text-3xl font-bold text-[#082E23] mt-0.5">Latest Royal Collection</h2>
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 w-full">
+            <!-- Header & Search Bar -->
+            <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+                <div class="text-center md:text-left">
+                    <span class="text-xs uppercase tracking-[0.25em] text-[#B88635] font-semibold">Royal Boutique Catalog</span>
+                    <h2 id="sectionHeading" class="font-serif-royal text-2xl sm:text-3xl font-bold text-[#082E23] mt-0.5">All Collections (300 Pieces)</h2>
                 </div>
+
+                <!-- Live Product Search Input -->
+                <div class="relative w-full md:w-72">
+                    <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-[#B88635] text-sm"></i>
+                    <input type="text" id="searchInput" placeholder="Search saree, gown, night suit..." class="w-full pl-10 pr-4 py-2 bg-white border border-[#C69749]/50 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-[#C69749]">
+                </div>
+            </div>
                 
-                <!-- Category Filter Pills (Including Separate Party Wear & Night Wear) -->
-                <div class="flex flex-wrap gap-2 justify-center" id="categoryButtons">
-                    <button type="button" data-cat="All" class="filter-btn bg-[#082E23] text-[#E6C786] border border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow cursor-pointer">All</button>
-                    <button type="button" data-cat="Party Wear" class="filter-btn bg-white text-[#082E23] border border-[#C69749]/40 hover:border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer">Party Wear</button>
-                    <button type="button" data-cat="Night Wear" class="filter-btn bg-white text-[#082E23] border border-[#C69749]/40 hover:border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer">Night Wear</button>
-                    <button type="button" data-cat="Ethnic Wear" class="filter-btn bg-white text-[#082E23] border border-[#C69749]/40 hover:border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer">Ethnic Wear</button>
-                    <button type="button" data-cat="Men's Fashion" class="filter-btn bg-white text-[#082E23] border border-[#C69749]/40 hover:border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer">Men's Fashion</button>
-                    <button type="button" data-cat="Women's Fashion" class="filter-btn bg-white text-[#082E23] border border-[#C69749]/40 hover:border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer">Women's Fashion</button>
-                    <button type="button" data-cat="Kids Wear" class="filter-btn bg-white text-[#082E23] border border-[#C69749]/40 hover:border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer">Kids Wear</button>
-                </div>
+            <!-- Category Filter Pills with Live Counts -->
+            <div class="flex flex-wrap gap-2 justify-center md:justify-start mb-8" id="categoryButtons">
+                <button type="button" data-cat="All" class="filter-btn bg-[#082E23] text-[#E6C786] border border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow cursor-pointer">All (300)</button>
+                <button type="button" data-cat="Party Wear" class="filter-btn bg-white text-[#082E23] border border-[#C69749]/40 hover:border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer">Party Wear (50)</button>
+                <button type="button" data-cat="Night Wear" class="filter-btn bg-white text-[#082E23] border border-[#C69749]/40 hover:border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer">Night Wear (50)</button>
+                <button type="button" data-cat="Ethnic Wear" class="filter-btn bg-white text-[#082E23] border border-[#C69749]/40 hover:border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer">Ethnic Wear (50)</button>
+                <button type="button" data-cat="Men's Fashion" class="filter-btn bg-white text-[#082E23] border border-[#C69749]/40 hover:border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer">Men's Fashion (50)</button>
+                <button type="button" data-cat="Women's Fashion" class="filter-btn bg-white text-[#082E23] border border-[#C69749]/40 hover:border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer">Women's Fashion (50)</button>
+                <button type="button" data-cat="Kids Wear" class="filter-btn bg-white text-[#082E23] border border-[#C69749]/40 hover:border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer">Kids Wear (50)</button>
             </div>
 
             <!-- Product Grid -->
             <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-7">
                 <p class="col-span-full text-center text-[#0F4736] py-12 font-medium">Loading royal catalog...</p>
+            </div>
+
+            <!-- Pagination / Load More Controls -->
+            <div id="paginationBar" class="mt-12 flex flex-col items-center gap-3">
+                <p id="showingCountText" class="text-xs text-gray-600 font-medium"></p>
+                <div class="flex gap-3">
+                    <button type="button" id="loadMoreBtn" class="gold-btn active:scale-95 text-[#082E23] font-bold px-6 py-2.5 rounded-full shadow-md transition cursor-pointer text-sm">
+                        Load More Outfits
+                    </button>
+                    <button type="button" id="showAllBtn" class="bg-[#082E23] hover:bg-[#0F4736] active:scale-95 text-[#E6C786] border border-[#C69749] font-semibold px-6 py-2.5 rounded-full shadow-md transition cursor-pointer text-sm">
+                        Show All in Section
+                    </button>
+                </div>
             </div>
         </main>
 
@@ -283,7 +303,7 @@
             <h3 class="font-serif-royal text-xl font-bold text-[#082E23] mb-1">
                 <i class="fas fa-crown text-[#C69749] mr-2"></i>Admin: Add New Outfit
             </h3>
-            <p class="text-gray-500 text-xs mb-4">Products published here appear live in the selected category immediately.</p>
+            <p class="text-gray-500 text-xs mb-4">Products published here appear live at the top of the selected category immediately.</p>
 
             <form id="addProductForm" class="space-y-3.5">
                 <div>
@@ -363,259 +383,55 @@
         let isSignUpMode = false;
         let isAdminUser = false;
         let currentCategory = "All";
+        let searchQuery = "";
+        let visibleLimit = 24;
         let liveProducts = [];
 
-        const defaultProducts = [
-            { id: "def1", name: "Royal Emerald Party Gown", category: "Party Wear", price: "₹2,799", img: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=500&q=80", isDefault: true },
-            { id: "def2", name: "Luxury Cotton & Satin Night Suit", category: "Night Wear", price: "₹849", img: "https://images.unsplash.com/photo-1617331721458-bd3bd3f9c7f8?w=500&q=80", isDefault: true },
-            { id: "def3", name: "Kanchipuram Silk Saree", category: "Ethnic Wear", price: "₹2,499", img: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&q=80", isDefault: true },
-            { id: "def4", name: "Men's Festive Kurta Set", category: "Men's Fashion", price: "₹1,299", img: "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=500&q=80", isDefault: true },
-            { id: "def5", name: "Designer Anarkali Suit", category: "Women's Fashion", price: "₹1,899", img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=500&q=80", isDefault: true },
-            { id: "def6", name: "Kids Party Ethnic Wear", category: "Kids Wear", price: "₹899", img: "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=500&q=80", isDefault: true }
-        ];
-
-        function showAlert(msg, isError = true) {
-            const box = document.getElementById('authAlert');
-            box.textContent = msg;
-            box.className = isError
-                ? "bg-red-50 border border-red-300 text-red-800 px-3.5 py-2.5 rounded-xl text-sm mb-4 font-medium"
-                : "bg-emerald-50 border border-emerald-300 text-emerald-900 px-3.5 py-2.5 rounded-xl text-sm mb-4 font-medium";
-            box.classList.remove('hidden');
-        }
-
-        function formatFirebaseError(error) {
-            const code = error.code || "";
-            if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
-                return "Wrong password or account not created yet. Tap 'Create Account (Sign Up)' below if this is your first time.";
-            }
-            if (code === "auth/email-already-in-use") {
-                return "This email already has an account. Switch to Login and enter your password.";
-            }
-            if (code === "auth/popup-closed-by-user" || code === "auth/popup-blocked") {
-                return "Google popup was blocked by your mobile browser. Please log in using Email & Password above.";
-            }
-            if (code === "auth/unauthorized-domain") {
-                return "Domain not authorized in Firebase. Add damerajona-wq.github.io under Firebase Auth - Settings - Authorized domains.";
-            }
-            return (error.message || "Login failed").replace("Firebase: ", "");
-        }
-
-        document.getElementById('toggleModeBtn').addEventListener('click', () => {
-            isSignUpMode = !isSignUpMode;
-            document.getElementById('modalTitle').textContent = isSignUpMode ? "Create Member Account" : "Member Boutique Access";
-            document.getElementById('modalSubtitle').textContent = isSignUpMode
-                ? "Enter your email and create a 6+ character password"
-                : "Sign in with Email & Password to explore our collection";
-            document.getElementById('submitAuthBtn').textContent = isSignUpMode ? "Sign Up & Enter Store" : "Enter Grace Mall";
-            document.getElementById('toggleModeBtn').textContent = isSignUpMode
-                ? "Already have an account? Back to Login"
-                : "First time here? Create Account (Sign Up)";
-            document.getElementById('authAlert').classList.add('hidden');
-        });
-
-        document.getElementById('openAdminBtn').addEventListener('click', () => {
-            document.getElementById('adminModal').classList.remove('hidden');
-        });
-        document.getElementById('closeAdminBtn').addEventListener('click', () => {
-            document.getElementById('adminModal').classList.add('hidden');
-        });
-
-        // Full-Screen Photo Lightbox Controls
-        window.openZoomModal = function(imgSrc, title, price) {
-            document.getElementById('zoomImg').src = imgSrc;
-            document.getElementById('zoomTitle').textContent = title;
-            document.getElementById('zoomPrice').textContent = price;
-            document.getElementById('zoomWhatsappBtn').onclick = () => orderViaWhatsApp(title, price);
-            document.getElementById('zoomModal').classList.remove('hidden');
-        };
-        document.getElementById('closeZoomBtn').addEventListener('click', () => {
-            document.getElementById('zoomModal').classList.add('hidden');
-        });
-        document.getElementById('zoomModal').addEventListener('click', (e) => {
-            if (e.target.id === 'zoomModal') document.getElementById('zoomModal').classList.add('hidden');
-        });
-
-        function renderProducts() {
-            const grid = document.getElementById('productGrid');
-            const sourceList = liveProducts.length > 0 ? liveProducts : defaultProducts;
-            const filtered = currentCategory === "All"
-                ? sourceList
-                : sourceList.filter(p => (p.category || "").toLowerCase() === currentCategory.toLowerCase());
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `<p class="col-span-full text-center text-gray-500 py-12">No products in <strong>${currentCategory}</strong> yet. Use the Admin Panel to add items here!</p>`;
-                return;
-            }
-
-            grid.innerHTML = filtered.map(item => {
-                const imgSrc = item.img || (Array.isArray(item.images) && item.images[0]) || "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&q=80";
-                const rawPrice = String(item.price || "0");
-                const displayPrice = rawPrice.startsWith("₹") ? rawPrice : `₹${rawPrice}`;
-                const title = item.name || "Untitled Product";
-                const cat = item.category || "Collection";
-                const safeTitle = title.replace(/'/g, "\\'");
-
-                return `
-                <div class="card-luxury rounded-2xl overflow-hidden flex flex-col relative group">
-                    ${isAdminUser && !item.isDefault ? `
-                        <button type="button" onclick="deleteProduct('${item.id}')" title="Delete Product" class="absolute top-3 right-3 z-20 bg-red-600 hover:bg-red-700 text-white w-8 h-8 rounded-full shadow-md flex items-center justify-center cursor-pointer">
-                            <i class="fas fa-trash text-xs"></i>
-                        </button>
-                    ` : ''}
-
-                    <!-- Full-Outfit Uncropped Showcase (Tap to Zoom) -->
-                    <div onclick="openZoomModal('${imgSrc}', '${safeTitle}', '${displayPrice}')" class="relative w-full h-80 bg-[#F6F1E7] flex items-center justify-center overflow-hidden p-3 cursor-zoom-in border-b border-[#C69749]/20">
-                        <img src="${imgSrc}" alt="${title}" class="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105">
-                        <span class="absolute bottom-2.5 right-2.5 bg-[#082E23]/80 text-[#E6C786] text-[10px] px-2.5 py-1 rounded-full backdrop-blur-sm opacity-90">
-                            <i class="fas fa-search-plus mr-1"></i> Full View
-                        </span>
-                    </div>
-
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-[11px] font-semibold tracking-wider text-[#B88635] uppercase">${cat}</span>
-                                <span class="text-[#C69749] text-[10px]">✦</span>
-                            </div>
-                            <h3 class="font-serif-royal text-lg font-bold text-[#082E23] mt-1 leading-snug">${title}</h3>
-                            <p class="text-[#0F4736] font-bold text-xl mt-2">${displayPrice}</p>
-                        </div>
-
-                        <button type="button" onclick="orderViaWhatsApp('${safeTitle}', '${displayPrice}')" class="mt-4 w-full bg-[#082E23] hover:bg-[#0F4736] active:scale-95 text-[#E6C786] border border-[#C69749]/60 font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 shadow-sm transition cursor-pointer text-sm">
-                            <i class="fab fa-whatsapp text-lg text-green-400"></i> Order on WhatsApp
-                        </button>
-                    </div>
-                </div>
-                `;
-            }).join('');
-        }
-
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.className = "filter-btn bg-white text-[#082E23] border border-[#C69749]/40 hover:border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer";
-                });
-                btn.className = "filter-btn bg-[#082E23] text-[#E6C786] border border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow cursor-pointer";
-                currentCategory = btn.getAttribute('data-cat');
-                renderProducts();
-            });
-        });
-
-        window.orderViaWhatsApp = function(productName, price) {
-            const text = encodeURIComponent(`Hello Grace Shopping Mall WGL! I want to order:\n*Product:* ${productName}\n*Price:* ${price}`);
-            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank');
-        };
-
-        document.getElementById('addProductForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!isAdminUser) return alert("Unauthorized: Admin access only.");
-
-            const saveBtn = document.getElementById('saveProdBtn');
-            saveBtn.disabled = true;
-            saveBtn.textContent = "Publishing...";
-
-            let priceVal = document.getElementById('prodPrice').value.trim();
-            if (!priceVal.startsWith('₹')) priceVal = '₹' + priceVal;
-
-            try {
-                await addDoc(collection(db, "products"), {
-                    name: document.getElementById('prodName').value.trim(),
-                    category: document.getElementById('prodCategory').value,
-                    price: priceVal,
-                    img: document.getElementById('prodImg').value.trim(),
-                    createdAt: serverTimestamp()
-                });
-                document.getElementById('addProductForm').reset();
-                document.getElementById('adminModal').classList.add('hidden');
-            } catch (err) {
-                alert("Firestore Error: " + err.message);
-            } finally {
-                saveBtn.disabled = false;
-                saveBtn.textContent = "Publish Product to Store";
-            }
-        });
-
-        window.deleteProduct = async function(docId) {
-            if (!isAdminUser) return;
-            if (confirm("Delete this product from the store?")) {
-                await deleteDoc(doc(db, "products", docId));
-            }
-        };
-
-        function subscribeToProducts() {
-            onSnapshot(collection(db, "products"), (snapshot) => {
-                liveProducts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-                renderProducts();
-            }, (err) => {
-                console.warn("Firestore read fallback:", err.message);
-                renderProducts();
-            });
-        }
-
-        onAuthStateChanged(auth, (user) => {
-            const loginGate = document.getElementById('loginGate');
-            const mainSite = document.getElementById('mainSite');
-            const userDisplay = document.getElementById('userDisplay');
-            const openAdminBtn = document.getElementById('openAdminBtn');
-
-            if (user) {
-                const email = (user.email || "").toLowerCase();
-                isAdminUser = ADMIN_EMAILS.map(e => e.toLowerCase()).includes(email);
-
-                loginGate.classList.add('hidden');
-                mainSite.classList.remove('hidden');
-
-                if (isAdminUser) {
-                    openAdminBtn.classList.remove('hidden');
-                    userDisplay.textContent = `👑 Admin: ${user.displayName || email.split('@')[0]}`;
-                } else {
-                    openAdminBtn.classList.add('hidden');
-                    userDisplay.textContent = `Welcome, ${user.displayName || email.split('@')[0]}`;
-                }
-
-                subscribeToProducts();
-            } else {
-                isAdminUser = false;
-                openAdminBtn.classList.add('hidden');
-                mainSite.classList.add('hidden');
-                loginGate.classList.remove('hidden');
-            }
-        });
-
-        document.getElementById('authForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const email = document.getElementById('emailInput').value.trim();
-            const password = document.getElementById('passwordInput').value;
-            const submitBtn = document.getElementById('submitAuthBtn');
-            submitBtn.disabled = true;
-            submitBtn.textContent = "Please wait...";
-
-            try {
-                if (isSignUpMode) {
-                    await createUserWithEmailAndPassword(auth, email, password);
-                } else {
-                    await signInWithEmailAndPassword(auth, email, password);
-                }
-            } catch (error) {
-                showAlert(formatFirebaseError(error));
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.textContent = isSignUpMode ? "Sign Up & Enter Store" : "Enter Grace Mall";
-            }
-        });
-
-        document.getElementById('googleLoginBtn').addEventListener('click', async () => {
-            const provider = new GoogleAuthProvider();
-            try {
-                await signInWithPopup(auth, provider);
-            } catch (error) {
-                showAlert(formatFirebaseError(error));
-            }
-        });
-
-        document.getElementById('logoutBtn').addEventListener('click', async () => {
-            await signOut(auth);
-        });
-    </script>
-</body>
-</html>
+        // Generate 50 Distinct Items for Each of the 6 Categories (300 Total)
+        function build300Catalog() {
+            const categoryBlueprints = {
+                "Party Wear": {
+                    colors: ["Royal Emerald", "Champagne Gold", "Midnight Velvet", "Ruby Wine", "Rose Gold", "Sapphire Blue", "Ivory Pearl", "Bronze Shimmer", "Imperial Plum", "Jet Black"],
+                    styles: ["Sequined Evening Gown", "Cocktail Flare Dress", "Zari Shimmer Sharara Set", "Velvet Tuxedo Blazer Suit", "Ruffled Georgette Saree Gown"],
+                    prices: ["₹2,499", "₹2,799", "₹3,199", "₹2,199", "₹3,499", "₹2,899", "₹2,599", "₹3,299", "₹2,699", "₹3,799"],
+                    imgs: [
+                        "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=500&q=80",
+                        "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&q=80",
+                        "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500&q=80",
+                        "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=500&q=80",
+                        "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=500&q=80"
+                    ]
+                },
+                "Night Wear": {
+                    colors: ["Champagne Satin", "Blush Pink", "Lavender Mist", "Sky Breeze", "Mint Cotton", "Ivory Silk", "Navy Comfort", "Peach Blossom", "Charcoal Soft", "Sage Green"],
+                    styles: ["2-Piece Button Night Suit", "Breathable Cotton Pyjama Set", "Lace-Trimmed Satin Nightgown", "Lounge Shorts & Tee Co-Ord", "Men's Cotton Track & Sleep Tee"],
+                    prices: ["₹699", "₹799", "₹899", "₹949", "₹749", "₹849", "₹649", "₹999", "₹779", "₹879"],
+                    imgs: [
+                        "https://images.unsplash.com/photo-1617331721458-bd3bd3f9c7f8?w=500&q=80",
+                        "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=500&q=80",
+                        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&q=80",
+                        "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500&q=80",
+                        "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&q=80"
+                    ]
+                },
+                "Ethnic Wear": {
+                    colors: ["Kanchipuram Gold", "Bridal Crimson", "Peacock Emerald", "Banarasi Ivory", "Temple Mustard", "Rani Pink", "Kalamkari Indigo", "Pochampally Maroon", "Gadwal Purple", "Tussar Beige"],
+                    styles: ["Pure Zari Silk Saree", "Handloom Tissue Pattu Saree", "Bridal Embroidered Lehenga", "Ikat Weaving Festival Saree", "Zardosi Work Half-Saree Set"],
+                    prices: ["₹2,999", "₹3,499", "₹4,299", "₹2,699", "₹3,899", "₹4,599", "₹2,499", "₹3,199", "₹3,699", "₹4,999"],
+                    imgs: [
+                        "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&q=80",
+                        "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=500&q=80",
+                        "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=500&q=80",
+                        "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?w=500&q=80",
+                        "https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=500&q=80"
+                    ]
+                },
+                "Men's Fashion": {
+                    colors: ["Royal Ivory", "Emerald Green", "Navy Blue", "Charcoal Grey", "Classic White", "Maroon Silk", "Olive Linen", "Sandstone Beige", "Indigo Denim", "Burgundy"],
+                    styles: ["Jacquard Festive Kurta Pyjama", "Pure Linen Formal & Casual Shirt", "Slim-Fit Ceremonial 3-Piece Suit", "Nehru Jacket & Kurta Ensemble", "Premium Stretch Chino & Polo Set"],
+                    prices: ["₹1,499", "₹1,099", "₹3,999", "₹1,899", "₹1,299", "₹2,199", "₹1,199", "₹3,499", "₹1,699", "₹1,399"],
+                    imgs: [
+                        "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=500&q=80",
+                        "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=500&q=80",
+                        "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500&q=80",
+                        "
