@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Grace Shopping Mall — Warangal</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +28,7 @@
             font-family: 'Playfair Display', serif;
         }
         .modal-backdrop {
-            background-color: rgba(5, 24, 18, 0.78);
+            background-color: rgba(5, 24, 18, 0.80);
             backdrop-filter: blur(6px);
         }
         .royal-pattern {
@@ -62,10 +64,10 @@
 </head>
 <body class="antialiased selection:bg-amber-200 selection:text-emerald-950">
 
-    <!-- MAIN WEBSITE CONTENT (Loads Immediately) -->
+    <!-- MAIN WEBSITE CONTENT -->
     <div id="mainSite" class="min-h-screen flex flex-col">
-        <!-- Top Gold Announcement Ribbon -->
-        <div class="bg-[#051F17] text-[#E6C786] text-[11px] sm:text-xs py-1.5 px-4 text-center tracking-widest uppercase border-b border-[#C69749]/30">
+        <!-- Top Gold Announcement Ribbon (Editable from Admin Settings) -->
+        <div id="topAnnouncementBar" class="bg-[#051F17] text-[#E6C786] text-[11px] sm:text-xs py-1.5 px-4 text-center tracking-widest uppercase border-b border-[#C69749]/30">
             ✦ 300+ Royal Designs • Party Wear • Night Wear • Ethnic • Men • Women • Kids — Warangal ✦
         </div>
 
@@ -73,30 +75,31 @@
         <nav class="bg-[#082E23]/95 backdrop-blur-md border-b border-[#C69749]/40 sticky top-0 z-40 shadow-lg">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex justify-between h-16 sm:h-20 items-center">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#C69749] bg-[#0F4736] flex items-center justify-center text-[#E6C786] shadow">
-                            <i class="fas fa-crown text-sm sm:text-base"></i>
+                    <a href="#" class="flex items-center space-x-3 group">
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl border border-[#C69749]/80 bg-[#082E23] overflow-hidden shadow-md flex items-center justify-center shrink-0">
+                            <img src="logo.png" alt="Grace Shopping Mall WGL Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <span style="display:none" class="w-full h-full items-center justify-center text-[#E6C786]"><i class="fas fa-crown text-lg"></i></span>
                         </div>
                         <div>
                             <span class="font-serif-royal text-xl sm:text-2xl font-extrabold gold-text tracking-wide block leading-none">GRACE</span>
                             <span class="text-[10px] sm:text-xs font-medium tracking-[0.22em] text-[#E6C786]/90 uppercase">Shopping Mall WGL</span>
                         </div>
-                    </div>
+                    </a>
 
                     <div class="flex items-center space-x-2 sm:space-x-3">
                         <span id="userDisplay" class="hidden md:inline-block text-xs font-medium text-[#E6C786] bg-[#0F4736] border border-[#C69749]/40 px-3.5 py-1.5 rounded-full"></span>
                         
-                        <!-- ADMIN ONLY BUTTON -->
-                        <button type="button" id="openAdminBtn" class="hidden gold-btn active:scale-95 text-[#082E23] text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-md transition cursor-pointer">
-                            <i class="fas fa-plus-circle mr-1"></i> Admin Panel
+                        <!-- ADMIN COMMAND CENTER BUTTON -->
+                        <button type="button" id="openAdminBtn" class="hidden gold-btn active:scale-95 text-[#082E23] text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-md transition cursor-pointer flex items-center gap-1.5">
+                            <i class="fas fa-sliders-h"></i> <span>Admin Dashboard</span>
                         </button>
 
-                        <!-- LOGIN BUTTON (Shown when logged out) -->
+                        <!-- LOGIN BUTTON -->
                         <button type="button" id="openLoginBtn" class="gold-btn active:scale-95 text-[#082E23] text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-md transition cursor-pointer">
                             <i class="fas fa-user-shield mr-1"></i> Login / Admin
                         </button>
 
-                        <!-- LOGOUT BUTTON (Shown when logged in) -->
+                        <!-- LOGOUT BUTTON -->
                         <button type="button" id="logoutBtn" class="hidden bg-transparent border border-[#E6C786]/50 hover:bg-red-900/60 hover:border-red-400 active:scale-95 text-[#FAF7F2] text-xs sm:text-sm font-medium px-3 sm:px-4 py-2 rounded-xl transition cursor-pointer">
                             <i class="fas fa-sign-out-alt sm:mr-1"></i><span class="hidden sm:inline">Logout</span>
                         </button>
@@ -116,6 +119,11 @@
             </div>
 
             <div class="relative z-10 max-w-3xl mx-auto">
+                <div class="mx-auto w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border-2 border-[#C69749] bg-[#082E23] shadow-2xl overflow-hidden mb-5 flex items-center justify-center">
+                    <img src="logo.png" alt="Grace Shopping Mall WGL Emblem" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span style="display:none" class="w-full h-full items-center justify-center text-[#E6C786]"><i class="fas fa-crown text-3xl"></i></span>
+                </div>
+
                 <span class="inline-block text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#E6C786] border border-[#C69749]/50 bg-[#0F4736]/70 px-4 py-1 rounded-full mb-4">
                     ✦ 50 Exclusive Pieces in Every Category ✦
                 </span>
@@ -128,28 +136,33 @@
                     <span class="h-px w-16 bg-gradient-to-l from-transparent to-[#C69749]"></span>
                 </div>
                 <p class="text-[#FAF7F2]/85 text-sm sm:text-base max-w-2xl mx-auto font-light">
-                    Browse 50 curated designs each in Party Wear, Night Wear, Ethnic Wear, Men's Fashion, Women's Fashion & Kids Wear. Tap any outfit for a full view or order directly via WhatsApp.
+                    Browse curated designs in Party Wear, Night Wear, Ethnic Wear, Men's Fashion, Women's Fashion & Kids Wear. Tap any outfit for a full view or order directly via WhatsApp.
                 </p>
             </div>
         </header>
 
         <!-- Main Catalog Section -->
         <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 w-full">
-            <!-- Header & Search Bar -->
             <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
                 <div class="text-center md:text-left">
                     <span class="text-xs uppercase tracking-[0.25em] text-[#B88635] font-semibold">Royal Boutique Catalog</span>
                     <h2 id="sectionHeading" class="font-serif-royal text-2xl sm:text-3xl font-bold text-[#082E23] mt-0.5">All Collections (300 Pieces)</h2>
                 </div>
 
-                <!-- Live Product Search Input -->
-                <div class="relative w-full md:w-72">
-                    <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-[#B88635] text-sm"></i>
-                    <input type="text" id="searchInput" placeholder="Search saree, gown, night suit..." class="w-full pl-10 pr-4 py-2 bg-white border border-[#C69749]/50 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-[#C69749]">
+                <div class="flex flex-wrap items-center gap-3 w-full md:w-auto justify-center">
+                    <div class="relative w-full sm:w-64">
+                        <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-[#B88635] text-sm"></i>
+                        <input type="text" id="searchInput" placeholder="Search saree, gown, night suit..." class="w-full pl-10 pr-4 py-2 bg-white border border-[#C69749]/50 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-[#C69749]">
+                    </div>
+                    <select id="sortSelect" class="px-3.5 py-2 bg-white border border-[#C69749]/50 rounded-full text-xs sm:text-sm font-medium text-[#082E23] focus:outline-none focus:ring-2 focus:ring-[#C69749] cursor-pointer">
+                        <option value="featured">Sort: Featured First</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
                 </div>
             </div>
                 
-            <!-- Category Filter Pills with Live Counts -->
+            <!-- Category Filter Pills -->
             <div class="flex flex-wrap gap-2 justify-center md:justify-start mb-8" id="categoryButtons">
                 <button type="button" data-cat="All" class="filter-btn bg-[#082E23] text-[#E6C786] border border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow cursor-pointer">All (300)</button>
                 <button type="button" data-cat="Party Wear" class="filter-btn bg-white text-[#082E23] border border-[#C69749]/40 hover:border-[#C69749] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium cursor-pointer">Party Wear (50)</button>
@@ -165,7 +178,7 @@
                 <p class="col-span-full text-center text-[#0F4736] py-12 font-medium">Loading royal catalog...</p>
             </div>
 
-            <!-- Pagination / Load More Controls -->
+            <!-- Pagination Controls -->
             <div id="paginationBar" class="mt-12 flex flex-col items-center gap-3">
                 <p id="showingCountText" class="text-xs text-gray-600 font-medium"></p>
                 <div class="flex gap-3">
@@ -182,8 +195,9 @@
         <!-- Decorative Royal Footer -->
         <footer class="royal-pattern text-[#FAF7F2]/80 py-10 mt-16 border-t-2 border-[#C69749]/50 text-center text-sm">
             <div class="max-w-4xl mx-auto px-4">
-                <div class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#C69749] text-[#E6C786] mb-3">
-                    <i class="fas fa-crown"></i>
+                <div class="mx-auto w-16 h-16 rounded-2xl border border-[#C69749] bg-[#082E23] overflow-hidden shadow-lg mb-3 flex items-center justify-center">
+                    <img src="logo.png" alt="Grace Shopping Mall WGL" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span style="display:none" class="w-full h-full items-center justify-center text-[#E6C786]"><i class="fas fa-crown text-xl"></i></span>
                 </div>
                 <p class="font-serif-royal font-bold gold-text text-xl mb-1">Grace Shopping Mall — Warangal</p>
                 <p class="text-xs tracking-widest uppercase text-[#E6C786]/80 mb-4">Celebrating Tradition, Party Glamour & Everyday Comfort</p>
@@ -192,33 +206,22 @@
                     <span class="text-[#C69749] text-xs">◆</span>
                     <span class="h-px w-16 bg-[#C69749]/40"></span>
                 </div>
-                <p class="text-xs text-[#FAF7F2]/60 mt-2">Direct WhatsApp Concierge: +91 94926 31963</p>
+                <p id="footerWhatsappText" class="text-xs text-[#FAF7F2]/60 mt-2">Direct WhatsApp Concierge: +91 94926 31963</p>
             </div>
         </footer>
     </div>
 
-    <!-- ROYAL LOGIN / ADMIN MODAL (Opens cleanly on button click, never blocks page) -->
+    <!-- ROYAL LOGIN / ADMIN MODAL -->
     <div id="loginModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
         <div class="relative bg-[#FFFDF9] border-2 border-[#C69749] rounded-3xl shadow-2xl max-w-md w-full p-7 sm:p-8 overflow-hidden">
             <button type="button" id="closeLoginBtn" class="absolute top-4 right-4 z-20 text-gray-500 hover:text-[#082E23] text-xl p-1 cursor-pointer">
                 <i class="fas fa-times"></i>
             </button>
 
-            <!-- Decorative Gold Corner Filigrees -->
-            <svg class="w-12 h-12 text-[#C69749]/60 absolute top-2.5 left-2.5 pointer-events-none" viewBox="0 0 64 64" fill="none">
-                <path d="M4 36V12C4 7.58172 7.58172 4 12 4H36" stroke="currentColor" stroke-width="2"/>
-                <path d="M10 28V14C10 11.7909 11.7909 10 14 10H28" stroke="currentColor" stroke-width="1.2"/>
-                <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
-            </svg>
-            <svg class="w-12 h-12 text-[#C69749]/60 absolute bottom-2.5 right-2.5 rotate-180 pointer-events-none" viewBox="0 0 64 64" fill="none">
-                <path d="M4 36V12C4 7.58172 7.58172 4 12 4H36" stroke="currentColor" stroke-width="2"/>
-                <path d="M10 28V14C10 11.7909 11.7909 10 14 10H28" stroke="currentColor" stroke-width="1.2"/>
-                <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
-            </svg>
-
             <div class="text-center mb-5 relative z-10">
-                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#082E23] border border-[#C69749] text-[#E6C786] shadow-md mb-2">
-                    <i class="fas fa-crown text-lg"></i>
+                <div class="mx-auto w-16 h-16 rounded-2xl border-2 border-[#C69749] bg-[#082E23] overflow-hidden shadow-md mb-2.5 flex items-center justify-center">
+                    <img src="logo.png" alt="Grace Shopping Mall WGL" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span style="display:none" class="w-full h-full items-center justify-center text-[#E6C786]"><i class="fas fa-crown text-xl"></i></span>
                 </div>
                 <h2 id="modalTitle" class="font-serif-royal text-2xl font-bold text-[#082E23]">Member & Admin Login</h2>
                 <p id="modalSubtitle" class="text-gray-500 text-xs sm:text-sm mt-1">Sign in with Email & Password or Google</p>
@@ -264,63 +267,196 @@
             <button type="button" id="closeZoomBtn" class="absolute -top-3 -right-3 bg-[#082E23] text-[#E6C786] border border-[#C69749] w-9 h-9 rounded-full shadow-lg flex items-center justify-center cursor-pointer">
                 <i class="fas fa-times"></i>
             </button>
-            <div class="w-full h-[70vh] bg-[#FAF7F2] rounded-xl flex items-center justify-center overflow-hidden">
+            <div class="w-full h-[68vh] bg-[#FAF7F2] rounded-xl flex items-center justify-center overflow-hidden">
                 <img id="zoomImg" src="" alt="Full Outfit Preview" class="max-w-full max-h-full object-contain">
             </div>
-            <div class="flex justify-between items-center pt-3 px-2">
+            <div class="flex justify-between items-center pt-3 px-2 gap-3">
                 <div>
                     <h4 id="zoomTitle" class="font-serif-royal font-bold text-lg text-[#082E23]"></h4>
-                    <p id="zoomPrice" class="text-sm font-bold text-[#B88635]"></p>
+                    <p id="zoomMeta" class="text-xs text-gray-500"></p>
+                    <p id="zoomPrice" class="text-sm font-bold text-[#B88635] mt-0.5"></p>
                 </div>
-                <button type="button" id="zoomWhatsappBtn" class="bg-[#0F4736] hover:bg-[#082E23] text-[#E6C786] border border-[#C69749] text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl flex items-center gap-2 cursor-pointer">
+                <button type="button" id="zoomWhatsappBtn" class="bg-[#0F4736] hover:bg-[#082E23] text-[#E6C786] border border-[#C69749] text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 cursor-pointer shrink-0">
                     <i class="fab fa-whatsapp text-base text-green-400"></i> Order Now
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- ADMIN ADD-PRODUCT MODAL -->
-    <div id="adminModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
-        <div class="bg-[#FFFDF9] border-2 border-[#C69749] rounded-2xl shadow-2xl max-w-md w-full p-6 relative">
-            <button type="button" id="closeAdminBtn" class="absolute top-4 right-4 text-gray-400 hover:text-[#082E23] text-xl p-1 cursor-pointer">
-                <i class="fas fa-times"></i>
-            </button>
-
-            <h3 class="font-serif-royal text-xl font-bold text-[#082E23] mb-1">
-                <i class="fas fa-crown text-[#C69749] mr-2"></i>Admin: Add New Outfit
-            </h3>
-            <p class="text-gray-500 text-xs mb-4">Products published here appear live at the top of the selected category immediately.</p>
-
-            <form id="addProductForm" class="space-y-3.5">
-                <div>
-                    <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1">Product Name</label>
-                    <input type="text" id="prodName" required placeholder="e.g. Satin Night Suit / Sequined Party Gown" class="w-full px-3 py-2 bg-white border border-[#C69749]/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1">Category</label>
-                        <select id="prodCategory" class="w-full px-3 py-2 bg-white border border-[#C69749]/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
-                            <option value="Party Wear">Party Wear</option>
-                            <option value="Night Wear">Night Wear</option>
-                            <option value="Ethnic Wear">Ethnic Wear</option>
-                            <option value="Men's Fashion">Men's Fashion</option>
-                            <option value="Women's Fashion">Women's Fashion</option>
-                            <option value="Kids Wear">Kids Wear</option>
-                        </select>
+    <!-- EXECUTIVE ADMIN COMMAND CENTER MODAL -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-[#FFFDF9] border-2 border-[#C69749] rounded-3xl shadow-2xl max-w-4xl w-full overflow-hidden my-auto">
+            
+            <!-- Modal Header -->
+            <div class="royal-pattern px-6 py-4 flex justify-between items-center border-b border-[#C69749]/50">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl border border-[#C69749] bg-[#0F4736] flex items-center justify-center text-[#E6C786]">
+                        <i class="fas fa-crown"></i>
                     </div>
                     <div>
-                        <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1">Price (₹)</label>
-                        <input type="text" id="prodPrice" required placeholder="e.g. ₹1,499" class="w-full px-3 py-2 bg-white border border-[#C69749]/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
+                        <h3 class="font-serif-royal text-lg sm:text-xl font-bold gold-text">Executive Store Command Center</h3>
+                        <p class="text-[11px] text-[#E6C786]/80">Grace Shopping Mall WGL • Live Firestore Management</p>
                     </div>
                 </div>
-                <div>
-                    <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1">Image URL</label>
-                    <input type="url" id="prodImg" required placeholder="https://files.catbox.moe/..." class="w-full px-3 py-2 bg-white border border-[#C69749]/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
-                </div>
-                <button type="submit" id="saveProdBtn" class="w-full gold-btn text-[#082E23] font-bold py-3 rounded-xl shadow-md transition cursor-pointer mt-2">
-                    Publish Product to Store
+                <button type="button" id="closeAdminBtn" class="text-[#E6C786] hover:text-white text-xl p-1.5 cursor-pointer">
+                    <i class="fas fa-times"></i>
                 </button>
-            </form>
+            </div>
+
+            <!-- Live KPI Stats Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 sm:px-6 bg-[#F6F1E7] border-b border-[#C69749]/30">
+                <div class="bg-white p-3 rounded-xl border border-[#C69749]/30 shadow-sm">
+                    <span class="text-[10px] uppercase tracking-wider text-gray-500 font-semibold block">Live Uploads</span>
+                    <span id="statLiveCount" class="font-serif-royal text-2xl font-bold text-[#082E23]">0</span>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-[#C69749]/30 shadow-sm">
+                    <span class="text-[10px] uppercase tracking-wider text-emerald-700 font-semibold block">In Stock</span>
+                    <span id="statInStockCount" class="font-serif-royal text-2xl font-bold text-emerald-800">0</span>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-[#C69749]/30 shadow-sm">
+                    <span class="text-[10px] uppercase tracking-wider text-red-600 font-semibold block">Sold Out</span>
+                    <span id="statSoldOutCount" class="font-serif-royal text-2xl font-bold text-red-700">0</span>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-[#C69749]/30 shadow-sm">
+                    <span class="text-[10px] uppercase tracking-wider text-[#B88635] font-semibold block">Total Store Items</span>
+                    <span id="statTotalStoreCount" class="font-serif-royal text-2xl font-bold text-[#082E23]">300</span>
+                </div>
+            </div>
+
+            <!-- Admin Navigation Tabs -->
+            <div class="flex border-b border-[#C69749]/30 px-4 sm:px-6 bg-white gap-2 pt-2 overflow-x-auto">
+                <button type="button" data-admin-tab="tabProductForm" class="admin-tab-btn border-b-2 border-[#082E23] text-[#082E23] font-bold text-xs sm:text-sm px-4 py-2.5 cursor-pointer whitespace-nowrap">
+                    <i class="fas fa-plus-circle mr-1.5 text-[#B88635]"></i><span id="tabFormLabel">Add / Edit Product</span>
+                </button>
+                <button type="button" data-admin-tab="tabInventoryList" class="admin-tab-btn border-b-2 border-transparent text-gray-500 hover:text-[#082E23] font-semibold text-xs sm:text-sm px-4 py-2.5 cursor-pointer whitespace-nowrap">
+                    <i class="fas fa-boxes mr-1.5 text-[#B88635]"></i>Manage Live Inventory (<span id="tabInvBadge">0</span>)
+                </button>
+                <button type="button" data-admin-tab="tabStoreSettings" class="admin-tab-btn border-b-2 border-transparent text-gray-500 hover:text-[#082E23] font-semibold text-xs sm:text-sm px-4 py-2.5 cursor-pointer whitespace-nowrap">
+                    <i class="fas fa-cog mr-1.5 text-[#B88635]"></i>Store Banner & WhatsApp
+                </button>
+            </div>
+
+            <!-- TAB 1: ADD / EDIT PRODUCT FORM -->
+            <div id="tabProductForm" class="admin-tab-panel p-5 sm:p-6 max-h-[68vh] overflow-y-auto">
+                <form id="addProductForm" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <input type="hidden" id="editProdId" value="">
+
+                    <!-- Left 2 Columns: Inputs -->
+                    <div class="md:col-span-2 space-y-3.5">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1">Product Title *</label>
+                            <input type="text" id="prodName" required placeholder="e.g. Kanchipuram Bridal Silk Saree" class="w-full px-3.5 py-2 bg-white border border-[#C69749]/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1">Category *</label>
+                                <select id="prodCategory" class="w-full px-3 py-2 bg-white border border-[#C69749]/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
+                                    <option value="Party Wear">Party Wear</option>
+                                    <option value="Night Wear">Night Wear</option>
+                                    <option value="Ethnic Wear">Ethnic Wear</option>
+                                    <option value="Men's Fashion">Men's Fashion</option>
+                                    <option value="Women's Fashion">Women's Fashion</option>
+                                    <option value="Kids Wear">Kids Wear</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1">Offer Price (₹) *</label>
+                                <input type="text" id="prodPrice" required placeholder="e.g. 1499" class="w-full px-3 py-2 bg-white border border-[#C69749]/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider font-semibold text-gray-500 mb-1">Original MRP (Optional)</label>
+                                <input type="text" id="prodMrp" placeholder="e.g. 2299" class="w-full px-3 py-2 bg-white border border-[#C69749]/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1">Available Sizes</label>
+                                <input type="text" id="prodSizes" value="S, M, L, XL, XXL" placeholder="e.g. S, M, L, XL or Free Size" class="w-full px-3 py-2 bg-white border border-[#C69749]/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1">Stock Status</label>
+                                <select id="prodStock" class="w-full px-3 py-2 bg-white border border-[#C69749]/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
+                                    <option value="true">In Stock (Available)</option>
+                                    <option value="false">Sold Out (Out of Stock)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1">Direct Photo URL (Catbox.moe / Image Link) *</label>
+                            <input type="url" id="prodImg" required placeholder="https://files.catbox.moe/..." class="w-full px-3.5 py-2 bg-white border border-[#C69749]/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
+                        </div>
+
+                        <div class="flex items-center gap-2 pt-1">
+                            <input type="checkbox" id="prodFeatured" class="w-4 h-4 accent-[#082E23] rounded cursor-pointer">
+                            <label for="prodFeatured" class="text-xs font-semibold text-[#082E23] cursor-pointer">Mark as "Royal Bestseller" (Pin with gold crown badge)</label>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Live Photo Preview + Save -->
+                    <div class="flex flex-col justify-between bg-[#F6F1E7] p-3.5 rounded-2xl border border-[#C69749]/30">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest font-bold text-[#B88635] block mb-2 text-center">Live Outfit Preview</span>
+                            <div class="w-full h-48 bg-white rounded-xl border border-[#C69749]/20 flex items-center justify-center overflow-hidden p-2">
+                                <img id="adminImgPreview" src="logo.png" alt="Preview" class="max-w-full max-h-full object-contain">
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 mt-4">
+                            <button type="submit" id="saveProdBtn" class="w-full gold-btn text-[#082E23] font-bold py-2.5 rounded-xl shadow-md transition cursor-pointer text-sm">
+                                Publish Product
+                            </button>
+                            <button type="button" id="resetFormBtn" class="w-full bg-white hover:bg-gray-100 text-gray-600 border border-gray-300 font-semibold py-1.5 rounded-xl text-xs cursor-pointer">
+                                Clear / New Product
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- TAB 2: MANAGE LIVE INVENTORY TABLE -->
+            <div id="tabInventoryList" class="admin-tab-panel hidden p-5 sm:p-6 max-h-[68vh] overflow-y-auto">
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-3 mb-4">
+                    <input type="text" id="adminInvSearch" placeholder="Filter your uploaded products..." class="w-full sm:w-72 px-3.5 py-2 bg-white border border-[#C69749]/50 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#C69749]">
+                    <span class="text-xs text-gray-500">Tap <strong>Stock</strong> to toggle Sold Out, or <strong>Edit</strong> to update price/name.</span>
+                </div>
+
+                <div class="overflow-x-auto border border-[#C69749]/30 rounded-2xl bg-white">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-[#082E23] text-[#E6C786] text-[11px] uppercase tracking-wider">
+                                <th class="py-2.5 px-3">Outfit</th>
+                                <th class="py-2.5 px-3">Category</th>
+                                <th class="py-2.5 px-3">Price</th>
+                                <th class="py-2.5 px-3">Status</th>
+                                <th class="py-2.5 px-3 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminInventoryTbody" class="divide-y divide-gray-100 text-xs sm:text-sm">
+                            <tr><td colspan="5" class="py-8 text-center text-gray-400">No live products uploaded yet.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 3: STORE BANNER & WHATSAPP SETTINGS -->
+            <div id="tabStoreSettings" class="admin-tab-panel hidden p-5 sm:p-6 max-h-[68vh] overflow-y-auto">
+                <form id="storeSettingsForm" class="max-w-xl space-y-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1">Top Festive Announcement Banner</label>
+                        <input type="text" id="settingAnnouncement" value="✦ 300+ Royal Designs • Party Wear • Night Wear • Ethnic • Men • Women • Kids — Warangal ✦" class="w-full px-3.5 py-2.5 bg-white border border-[#C69749]/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-semibold text-[#082E23] mb-1">Store WhatsApp Order Number (with 91 country code)</label>
+                        <input type="text" id="settingWhatsapp" value="919492631963" placeholder="919492631963" class="w-full px-3.5 py-2.5 bg-white border border-[#C69749]/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C69749] text-sm">
+                    </div>
+                    <button type="submit" id="saveSettingsBtn" class="gold-btn text-[#082E23] font-bold px-6 py-2.5 rounded-xl shadow-md transition cursor-pointer text-sm">
+                        Save Store Settings Live
+                    </button>
+                </form>
+            </div>
         </div>
     </div>
 
@@ -342,7 +478,9 @@
             getFirestore,
             collection,
             addDoc,
+            updateDoc,
             deleteDoc,
+            setDoc,
             doc,
             onSnapshot,
             serverTimestamp
@@ -352,7 +490,7 @@
             "damerajona@gmail.com"
         ];
 
-        const WHATSAPP_NUMBER = "919492631963";
+        let activeWhatsappNumber = "919492631963";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAScm8g7PzcfL_YpEQ40sUK8V8bYu7i_DI",
@@ -372,16 +510,16 @@
         let isAdminUser = false;
         let currentCategory = "All";
         let searchQuery = "";
+        let sortOrder = "featured";
         let visibleLimit = 24;
         let liveProducts = [];
 
-        // Build 50 Distinct Items for Each of the 6 Categories (300 Total)
         function build300Catalog() {
             const categoryBlueprints = {
                 "Party Wear": {
                     colors: ["Royal Emerald", "Champagne Gold", "Midnight Velvet", "Ruby Wine", "Rose Gold", "Sapphire Blue", "Ivory Pearl", "Bronze Shimmer", "Imperial Plum", "Jet Black"],
                     styles: ["Sequined Evening Gown", "Cocktail Flare Dress", "Zari Shimmer Sharara Set", "Velvet Tuxedo Blazer Suit", "Ruffled Georgette Saree Gown"],
-                    prices: ["₹2,499", "₹2,799", "₹3,199", "₹2,199", "₹3,499", "₹2,899", "₹2,599", "₹3,299", "₹2,699", "₹3,799"],
+                    prices: [2499, 2799, 3199, 2199, 3499, 2899, 2599, 3299, 2699, 3799],
                     imgs: [
                         "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=500&q=80",
                         "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&q=80",
@@ -393,7 +531,7 @@
                 "Night Wear": {
                     colors: ["Champagne Satin", "Blush Pink", "Lavender Mist", "Sky Breeze", "Mint Cotton", "Ivory Silk", "Navy Comfort", "Peach Blossom", "Charcoal Soft", "Sage Green"],
                     styles: ["2-Piece Button Night Suit", "Breathable Cotton Pyjama Set", "Lace-Trimmed Satin Nightgown", "Lounge Shorts & Tee Co-Ord", "Men's Cotton Track & Sleep Tee"],
-                    prices: ["₹699", "₹799", "₹899", "₹949", "₹749", "₹849", "₹649", "₹999", "₹779", "₹879"],
+                    prices: [699, 799, 899, 949, 749, 849, 649, 999, 779, 879],
                     imgs: [
                         "https://images.unsplash.com/photo-1617331721458-bd3bd3f9c7f8?w=500&q=80",
                         "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=500&q=80",
@@ -405,7 +543,7 @@
                 "Ethnic Wear": {
                     colors: ["Kanchipuram Gold", "Bridal Crimson", "Peacock Emerald", "Banarasi Ivory", "Temple Mustard", "Rani Pink", "Kalamkari Indigo", "Pochampally Maroon", "Gadwal Purple", "Tussar Beige"],
                     styles: ["Pure Zari Silk Saree", "Handloom Tissue Pattu Saree", "Bridal Embroidered Lehenga", "Ikat Weaving Festival Saree", "Zardosi Work Half-Saree Set"],
-                    prices: ["₹2,999", "₹3,499", "₹4,299", "₹2,699", "₹3,899", "₹4,599", "₹2,499", "₹3,199", "₹3,699", "₹4,999"],
+                    prices: [2999, 3499, 4299, 2699, 3899, 4599, 2499, 3199, 3699, 4999],
                     imgs: [
                         "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&q=80",
                         "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=500&q=80",
@@ -417,7 +555,7 @@
                 "Men's Fashion": {
                     colors: ["Royal Ivory", "Emerald Green", "Navy Blue", "Charcoal Grey", "Classic White", "Maroon Silk", "Olive Linen", "Sandstone Beige", "Indigo Denim", "Burgundy"],
                     styles: ["Jacquard Festive Kurta Pyjama", "Pure Linen Formal & Casual Shirt", "Slim-Fit Ceremonial 3-Piece Suit", "Nehru Jacket & Kurta Ensemble", "Premium Stretch Chino & Polo Set"],
-                    prices: ["₹1,499", "₹1,099", "₹3,999", "₹1,899", "₹1,299", "₹2,199", "₹1,199", "₹3,499", "₹1,699", "₹1,399"],
+                    prices: [1499, 1099, 3999, 1899, 1299, 2199, 1199, 3499, 1699, 1399],
                     imgs: [
                         "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=500&q=80",
                         "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=500&q=80",
@@ -429,7 +567,7 @@
                 "Women's Fashion": {
                     colors: ["Mirror-Work Teal", "Chanderi Gold", "Floral Peach", "Pastel Lilac", "Emerald Silk", "Coral Rose", "Ivory Chikankari", "Mustard Organza", "Wine Georgette", "Mint Palazzo"],
                     styles: ["Designer Anarkali Suit Set", "Straight Kurti & Dupatta Set", "Flowing Georgette Maxi Dress", "Embroidered Palazzo Co-Ord", "A-Line Organza Tunic Set"],
-                    prices: ["₹1,899", "₹1,349", "₹1,599", "₹1,699", "₹1,449", "₹1,999", "₹1,249", "₹1,749", "₹1,549", "₹1,799"],
+                    prices: [1899, 1349, 1599, 1699, 1449, 1999, 1249, 1749, 1549, 1799],
                     imgs: [
                         "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=500&q=80",
                         "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=500&q=80",
@@ -441,7 +579,7 @@
                 "Kids Wear": {
                     colors: ["Festive Saffron", "Princess Pink", "Little Nawab Gold", "Sky Blue", "Mint Star", "Ruby Bow", "Sunshine Yellow", "Lavender Tulle", "Royal Navy", "Coral Cute"],
                     styles: ["Ethnic Kurta & Dhoti Set", "Organza Princess Party Frock", "Cotton Comfort Play Co-Ord", "Kids Pattu Pavadai Lehenga", "Junior Smart Blazer & Shirt Set"],
-                    prices: ["₹899", "₹1,149", "₹649", "₹1,299", "₹1,399", "₹799", "₹999", "₹1,099", "₹749", "₹1,249"],
+                    prices: [899, 1149, 649, 1299, 1399, 799, 999, 1099, 749, 1249],
                     imgs: [
                         "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=500&q=80",
                         "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=500&q=80",
@@ -459,14 +597,17 @@
                 for (let i = 0; i < 50; i++) {
                     const color = bp.colors[i % bp.colors.length];
                     const style = bp.styles[Math.floor(i / bp.colors.length) % bp.styles.length];
-                    const price = bp.prices[(i + Math.floor(i / 5)) % bp.prices.length];
+                    const priceNum = bp.prices[(i + Math.floor(i / 5)) % bp.prices.length];
                     const img = bp.imgs[i % bp.imgs.length];
 
                     generated.push({
                         id: `cat_${catName.replace(/[^a-zA-Z]/g, '')}_${i + 1}`,
                         name: `${color} ${style} #${codeNum++}`,
                         category: catName,
-                        price: price,
+                        price: priceNum,
+                        sizes: "S, M, L, XL",
+                        inStock: true,
+                        featured: false,
                         img: img,
                         isDefault: true
                     });
@@ -477,6 +618,18 @@
         }
 
         const catalogSeedProducts = build300Catalog();
+
+        function parseNumericPrice(val) {
+            const num = parseFloat(String(val || "0").replace(/[^0-9.]/g, ""));
+            return isNaN(num) ? 0 : num;
+        }
+
+        function formatRupees(val) {
+            const num = parseNumericPrice(val);
+            if (num > 0) return `₹${num.toLocaleString('en-IN')}`;
+            const s = String(val || "₹0").trim();
+            return s.startsWith("₹") ? s : `₹${s}`;
+        }
 
         function showAlert(msg, isError = true) {
             const box = document.getElementById('authAlert');
@@ -504,7 +657,7 @@
             return (error.message || "Login failed").replace("Firebase: ", "");
         }
 
-        // Open / Close Login Modal
+        // Login Modal Handlers
         document.getElementById('openLoginBtn').addEventListener('click', () => {
             document.getElementById('authAlert').classList.add('hidden');
             document.getElementById('loginModal').classList.remove('hidden');
@@ -516,7 +669,6 @@
             if (e.target.id === 'loginModal') document.getElementById('loginModal').classList.add('hidden');
         });
 
-        // Toggle Login vs Sign Up
         document.getElementById('toggleModeBtn').addEventListener('click', () => {
             isSignUpMode = !isSignUpMode;
             document.getElementById('modalTitle').textContent = isSignUpMode ? "Create Member Account" : "Member & Admin Login";
@@ -530,20 +682,164 @@
             document.getElementById('authAlert').classList.add('hidden');
         });
 
-        // Open / Close Admin Modal
+        // Admin Tabs Switching
+        function switchAdminTab(tabId) {
+            document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                if (btn.getAttribute('data-admin-tab') === tabId) {
+                    btn.className = "admin-tab-btn border-b-2 border-[#082E23] text-[#082E23] font-bold text-xs sm:text-sm px-4 py-2.5 cursor-pointer whitespace-nowrap";
+                } else {
+                    btn.className = "admin-tab-btn border-b-2 border-transparent text-gray-500 hover:text-[#082E23] font-semibold text-xs sm:text-sm px-4 py-2.5 cursor-pointer whitespace-nowrap";
+                }
+            });
+        }
+        document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchAdminTab(btn.getAttribute('data-admin-tab')));
+        });
+
+        function resetAdminProductForm() {
+            document.getElementById('editProdId').value = "";
+            document.getElementById('addProductForm').reset();
+            document.getElementById('prodSizes').value = "S, M, L, XL, XXL";
+            document.getElementById('prodStock').value = "true";
+            document.getElementById('adminImgPreview').src = "logo.png";
+            document.getElementById('tabFormLabel').textContent = "Add New Product";
+            document.getElementById('saveProdBtn').textContent = "Publish Product";
+        }
+
         document.getElementById('openAdminBtn').addEventListener('click', () => {
+            resetAdminProductForm();
+            switchAdminTab('tabProductForm');
+            updateAdminDashboardStats();
+            renderAdminInventoryTable();
             document.getElementById('adminModal').classList.remove('hidden');
         });
+        document.getElementById('resetFormBtn').addEventListener('click', resetAdminProductForm);
         document.getElementById('closeAdminBtn').addEventListener('click', () => {
             document.getElementById('adminModal').classList.add('hidden');
         });
 
+        // Live Image URL Preview in Admin Form
+        document.getElementById('prodImg').addEventListener('input', (e) => {
+            const url = e.target.value.trim();
+            document.getElementById('adminImgPreview').src = url || "logo.png";
+        });
+
+        // Open Edit Modal from Store Card or Inventory Table
+        window.openEditModal = function(docId) {
+            if (!isAdminUser) return;
+            const item = liveProducts.find(p => p.id === docId);
+            if (!item) return;
+
+            document.getElementById('editProdId').value = item.id;
+            document.getElementById('prodName').value = item.name || "";
+            document.getElementById('prodPrice').value = parseNumericPrice(item.price) || item.price || "";
+            document.getElementById('prodMrp').value = item.mrp ? (parseNumericPrice(item.mrp) || item.mrp) : "";
+            document.getElementById('prodSizes').value = item.sizes || "S, M, L, XL";
+            document.getElementById('prodStock').value = item.inStock === false ? "false" : "true";
+            document.getElementById('prodFeatured').checked = Boolean(item.featured);
+
+            const imgUrl = item.img || (Array.isArray(item.images) && item.images[0]) || "";
+            document.getElementById('prodImg').value = imgUrl;
+            document.getElementById('adminImgPreview').src = imgUrl || "logo.png";
+
+            const catSelect = document.getElementById('prodCategory');
+            const matchedOption = Array.from(catSelect.options).find(opt => opt.value.toLowerCase() === (item.category || "").toLowerCase());
+            if (matchedOption) catSelect.value = matchedOption.value;
+
+            document.getElementById('tabFormLabel').textContent = "Editing Outfit";
+            document.getElementById('saveProdBtn').textContent = "Save Changes";
+            switchAdminTab('tabProductForm');
+            document.getElementById('adminModal').classList.remove('hidden');
+        };
+
+        // 1-Click Stock Toggle
+        window.toggleStockStatus = async function(docId, currentInStock) {
+            if (!isAdminUser) return;
+            try {
+                await updateDoc(doc(db, "products", docId), {
+                    inStock: !currentInStock
+                });
+            } catch (err) {
+                alert("Error updating stock: " + err.message);
+            }
+        };
+
+        function updateAdminDashboardStats() {
+            const liveCount = liveProducts.length;
+            const soldOutCount = liveProducts.filter(p => p.inStock === false).length;
+            const inStockCount = liveCount - soldOutCount;
+            document.getElementById('statLiveCount').textContent = liveCount;
+            document.getElementById('statInStockCount').textContent = inStockCount;
+            document.getElementById('statSoldOutCount').textContent = soldOutCount;
+            document.getElementById('statTotalStoreCount').textContent = liveCount + catalogSeedProducts.length;
+            document.getElementById('tabInvBadge').textContent = liveCount;
+        }
+
+        function renderAdminInventoryTable() {
+            const tbody = document.getElementById('adminInventoryTbody');
+            const q = (document.getElementById('adminInvSearch').value || "").toLowerCase();
+            const list = q
+                ? liveProducts.filter(p => (p.name || "").toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q))
+                : liveProducts;
+
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-gray-400">No matching uploaded products found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map(item => {
+                const imgSrc = item.img || (Array.isArray(item.images) && item.images[0]) || "logo.png";
+                const inStock = item.inStock !== false;
+                return `
+                <tr class="hover:bg-[#FAF7F2]">
+                    <td class="py-2.5 px-3 flex items-center gap-2.5">
+                        <img src="${imgSrc}" class="w-10 h-10 rounded-lg object-contain bg-[#F6F1E7] border border-[#C69749]/30 shrink-0">
+                        <div>
+                            <p class="font-semibold text-[#082E23] line-clamp-1">${item.name || "Untitled"}</p>
+                            <span class="text-[10px] text-gray-400">Sizes: ${item.sizes || "Standard"}</span>
+                        </div>
+                    </td>
+                    <td class="py-2.5 px-3 text-xs font-medium text-[#B88635]">${item.category || "Collection"}</td>
+                    <td class="py-2.5 px-3 font-bold text-[#082E23]">${formatRupees(item.price)}</td>
+                    <td class="py-2.5 px-3">
+                        <button type="button" onclick="toggleStockStatus('${item.id}', ${inStock})" class="px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer ${inStock ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700'}">
+                            ${inStock ? '● In Stock' : '● Sold Out'}
+                        </button>
+                    </td>
+                    <td class="py-2.5 px-3 text-right space-x-1.5 whitespace-nowrap">
+                        <button type="button" onclick="openEditModal('${item.id}')" class="bg-amber-400 hover:bg-amber-500 text-[#082E23] px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">
+                            <i class="fas fa-pen"></i> Edit
+                        </button>
+                        <button type="button" onclick="deleteProduct('${item.id}')" class="bg-red-600 hover:bg-red-700 text-white px-2.5 py-1 rounded-lg text-xs font-bold cursor-pointer">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('adminInvSearch').addEventListener('input', renderAdminInventoryTable);
+
         // Full-Screen Photo Lightbox Controls
-        window.openZoomModal = function(imgSrc, title, price) {
+        window.openZoomModal = function(imgSrc, title, price, sizes, inStock) {
             document.getElementById('zoomImg').src = imgSrc;
             document.getElementById('zoomTitle').textContent = title;
+            document.getElementById('zoomMeta').textContent = `Sizes: ${sizes} • ${inStock ? 'Available in Store' : 'Currently Sold Out'}`;
             document.getElementById('zoomPrice').textContent = price;
-            document.getElementById('zoomWhatsappBtn').onclick = () => orderViaWhatsApp(title, price);
+            const waBtn = document.getElementById('zoomWhatsappBtn');
+            if (inStock) {
+                waBtn.disabled = false;
+                waBtn.className = "bg-[#0F4736] hover:bg-[#082E23] text-[#E6C786] border border-[#C69749] text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 cursor-pointer shrink-0";
+                waBtn.innerHTML = `<i class="fab fa-whatsapp text-base text-green-400"></i> Order Now`;
+                waBtn.onclick = () => orderViaWhatsApp(title, price);
+            } else {
+                waBtn.disabled = true;
+                waBtn.className = "bg-gray-300 text-gray-600 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl cursor-not-allowed shrink-0";
+                waBtn.textContent = "Sold Out";
+            }
             document.getElementById('zoomModal').classList.remove('hidden');
         };
         document.getElementById('closeZoomBtn').addEventListener('click', () => {
@@ -575,7 +871,7 @@
             updateCategoryPillCounts(combinedList);
 
             let filtered = currentCategory === "All"
-                ? combinedList
+                ? [...combinedList]
                 : combinedList.filter(p => (p.category || "").toLowerCase() === currentCategory.toLowerCase());
 
             if (searchQuery.trim() !== "") {
@@ -584,6 +880,14 @@
                     (p.name || "").toLowerCase().includes(q) ||
                     (p.category || "").toLowerCase().includes(q)
                 );
+            }
+
+            if (sortOrder === "price-low") {
+                filtered.sort((a, b) => parseNumericPrice(a.price) - parseNumericPrice(b.price));
+            } else if (sortOrder === "price-high") {
+                filtered.sort((a, b) => parseNumericPrice(b.price) - parseNumericPrice(a.price));
+            } else {
+                filtered.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
             }
 
             heading.textContent = currentCategory === "All"
@@ -612,22 +916,46 @@
 
             grid.innerHTML = visibleItems.map(item => {
                 const imgSrc = item.img || (Array.isArray(item.images) && item.images[0]) || "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&q=80";
-                const rawPrice = String(item.price || "0");
-                const displayPrice = rawPrice.startsWith("₹") ? rawPrice : `₹${rawPrice}`;
+                const priceNum = parseNumericPrice(item.price);
+                const mrpNum = parseNumericPrice(item.mrp);
+                const displayPrice = formatRupees(item.price);
+                const hasDiscount = mrpNum > priceNum && priceNum > 0;
+                const discountPct = hasDiscount ? Math.round(((mrpNum - priceNum) / mrpNum) * 100) : 0;
+
                 const title = item.name || "Untitled Product";
                 const cat = item.category || "Collection";
+                const sizes = item.sizes || "S, M, L, XL";
+                const inStock = item.inStock !== false;
                 const safeTitle = title.replace(/'/g, "\\'");
+                const safeSizes = sizes.replace(/'/g, "\\'");
 
                 return `
-                <div class="card-luxury rounded-2xl overflow-hidden flex flex-col relative group">
+                <div class="card-luxury rounded-2xl overflow-hidden flex flex-col relative group ${!inStock ? 'opacity-85' : ''}">
+                    <!-- Top Left Badges (Featured / Discount / Sold Out) -->
+                    <div class="absolute top-3 left-3 z-20 flex flex-col gap-1.5 pointer-events-none">
+                        ${!inStock ? `<span class="bg-red-600 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow">Sold Out</span>` : ''}
+                        ${item.featured ? `<span class="bg-[#082E23] text-[#E6C786] border border-[#C69749] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow">👑 Bestseller</span>` : ''}
+                        ${hasDiscount && inStock ? `<span class="bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow">${discountPct}% OFF</span>` : ''}
+                    </div>
+
+                    <!-- Admin Quick Action Buttons -->
                     ${isAdminUser && !item.isDefault ? `
-                        <button type="button" onclick="deleteProduct('${item.id}')" title="Delete Product" class="absolute top-3 right-3 z-20 bg-red-600 hover:bg-red-700 text-white w-8 h-8 rounded-full shadow-md flex items-center justify-center cursor-pointer">
-                            <i class="fas fa-trash text-xs"></i>
-                        </button>
+                        <div class="absolute top-3 right-3 z-20 flex items-center gap-1.5">
+                            <button type="button" onclick="toggleStockStatus('${item.id}', ${inStock})" title="${inStock ? 'Mark Sold Out' : 'Mark In Stock'}" class="${inStock ? 'bg-emerald-700 hover:bg-emerald-800 text-white' : 'bg-gray-700 hover:bg-gray-800 text-amber-300'} w-8 h-8 rounded-full shadow-md flex items-center justify-center cursor-pointer">
+                                <i class="fas ${inStock ? 'fa-check' : 'fa-ban'} text-xs"></i>
+                            </button>
+                            <button type="button" onclick="openEditModal('${item.id}')" title="Edit Name, Price & Sizes" class="bg-amber-400 hover:bg-amber-500 text-[#082E23] w-8 h-8 rounded-full shadow-md flex items-center justify-center cursor-pointer">
+                                <i class="fas fa-pen text-xs"></i>
+                            </button>
+                            <button type="button" onclick="deleteProduct('${item.id}')" title="Delete Product" class="bg-red-600 hover:bg-red-700 text-white w-8 h-8 rounded-full shadow-md flex items-center justify-center cursor-pointer">
+                                <i class="fas fa-trash text-xs"></i>
+                            </button>
+                        </div>
                     ` : ''}
 
-                    <div onclick="openZoomModal('${imgSrc}', '${safeTitle}', '${displayPrice}')" class="relative w-full h-80 bg-[#F6F1E7] flex items-center justify-center overflow-hidden p-3 cursor-zoom-in border-b border-[#C69749]/20">
-                        <img src="${imgSrc}" alt="${title}" loading="lazy" class="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105">
+                    <!-- Full-Outfit Uncropped Showcase -->
+                    <div onclick="openZoomModal('${imgSrc}', '${safeTitle}', '${displayPrice}', '${safeSizes}', ${inStock})" class="relative w-full h-80 bg-[#F6F1E7] flex items-center justify-center overflow-hidden p-3 cursor-zoom-in border-b border-[#C69749]/20">
+                        <img src="${imgSrc}" alt="${title}" loading="lazy" class="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105 ${!inStock ? 'grayscale-[40%]' : ''}">
                         <span class="absolute bottom-2.5 right-2.5 bg-[#082E23]/80 text-[#E6C786] text-[10px] px-2.5 py-1 rounded-full backdrop-blur-sm opacity-90">
                             <i class="fas fa-search-plus mr-1"></i> Full View
                         </span>
@@ -637,22 +965,30 @@
                         <div>
                             <div class="flex items-center justify-between gap-2">
                                 <span class="text-[11px] font-semibold tracking-wider text-[#B88635] uppercase">${cat}</span>
-                                <span class="text-[#C69749] text-[10px]">✦</span>
+                                <span class="text-[10px] text-gray-500 font-medium">${sizes}</span>
                             </div>
                             <h3 class="font-serif-royal text-base sm:text-lg font-bold text-[#082E23] mt-1 leading-snug">${title}</h3>
-                            <p class="text-[#0F4736] font-bold text-xl mt-2">${displayPrice}</p>
+                            <div class="flex items-baseline gap-2 mt-2">
+                                <p class="text-[#0F4736] font-bold text-xl">${displayPrice}</p>
+                                ${hasDiscount ? `<span class="text-xs text-gray-400 line-through">${formatRupees(item.mrp)}</span>` : ''}
+                            </div>
                         </div>
 
-                        <button type="button" onclick="orderViaWhatsApp('${safeTitle}', '${displayPrice}')" class="mt-4 w-full bg-[#082E23] hover:bg-[#0F4736] active:scale-95 text-[#E6C786] border border-[#C69749]/60 font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 shadow-sm transition cursor-pointer text-sm">
-                            <i class="fab fa-whatsapp text-lg text-green-400"></i> Order on WhatsApp
-                        </button>
+                        ${inStock ? `
+                            <button type="button" onclick="orderViaWhatsApp('${safeTitle}', '${displayPrice}')" class="mt-4 w-full bg-[#082E23] hover:bg-[#0F4736] active:scale-95 text-[#E6C786] border border-[#C69749]/60 font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 shadow-sm transition cursor-pointer text-sm">
+                                <i class="fab fa-whatsapp text-lg text-green-400"></i> Order on WhatsApp
+                            </button>
+                        ` : `
+                            <button type="button" disabled class="mt-4 w-full bg-gray-200 text-gray-500 font-semibold py-2.5 rounded-xl text-sm cursor-not-allowed">
+                                Out of Stock
+                            </button>
+                        `}
                     </div>
                 </div>
                 `;
             }).join('');
         }
 
-        // Category Filter Clicks
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.filter-btn').forEach(b => {
@@ -665,14 +1001,17 @@
             });
         });
 
-        // Search Input
         document.getElementById('searchInput').addEventListener('input', (e) => {
             searchQuery = e.target.value;
             visibleLimit = 50;
             renderProducts();
         });
 
-        // Load More / Show All Buttons
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+            sortOrder = e.target.value;
+            renderProducts();
+        });
+
         document.getElementById('loadMoreBtn').addEventListener('click', () => {
             visibleLimit += 24;
             renderProducts();
@@ -684,52 +1023,99 @@
 
         window.orderViaWhatsApp = function(productName, price) {
             const text = encodeURIComponent(`Hello Grace Shopping Mall WGL! I want to order:\n*Product:* ${productName}\n*Price:* ${price}`);
-            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank');
+            window.open(`https://wa.me/${activeWhatsappNumber}?text=${text}`, '_blank');
         };
 
+        // Add / Update Product Submit
         document.getElementById('addProductForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!isAdminUser) return alert("Unauthorized: Admin access only.");
 
             const saveBtn = document.getElementById('saveProdBtn');
+            const editId = document.getElementById('editProdId').value.trim();
             saveBtn.disabled = true;
-            saveBtn.textContent = "Publishing...";
+            saveBtn.textContent = editId ? "Saving..." : "Publishing...";
 
-            let priceVal = document.getElementById('prodPrice').value.trim();
-            if (!priceVal.startsWith('₹')) priceVal = '₹' + priceVal;
+            const payload = {
+                name: document.getElementById('prodName').value.trim(),
+                category: document.getElementById('prodCategory').value,
+                price: formatRupees(document.getElementById('prodPrice').value.trim()),
+                mrp: document.getElementById('prodMrp').value.trim() ? formatRupees(document.getElementById('prodMrp').value.trim()) : "",
+                sizes: document.getElementById('prodSizes').value.trim() || "S, M, L, XL",
+                inStock: document.getElementById('prodStock').value === "true",
+                featured: document.getElementById('prodFeatured').checked,
+                img: document.getElementById('prodImg').value.trim()
+            };
 
             try {
-                await addDoc(collection(db, "products"), {
-                    name: document.getElementById('prodName').value.trim(),
-                    category: document.getElementById('prodCategory').value,
-                    price: priceVal,
-                    img: document.getElementById('prodImg').value.trim(),
-                    createdAt: serverTimestamp()
-                });
-                document.getElementById('addProductForm').reset();
+                if (editId) {
+                    await updateDoc(doc(db, "products", editId), payload);
+                } else {
+                    payload.createdAt = serverTimestamp();
+                    await addDoc(collection(db, "products"), payload);
+                }
+                resetAdminProductForm();
                 document.getElementById('adminModal').classList.add('hidden');
             } catch (err) {
                 alert("Firestore Error: " + err.message);
             } finally {
                 saveBtn.disabled = false;
-                saveBtn.textContent = "Publish Product to Store";
+                saveBtn.textContent = editId ? "Save Changes" : "Publish Product";
+            }
+        });
+
+        // Save Store Banner & WhatsApp Settings
+        document.getElementById('storeSettingsForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!isAdminUser) return;
+            const btn = document.getElementById('saveSettingsBtn');
+            btn.disabled = true;
+            btn.textContent = "Saving...";
+            try {
+                await setDoc(doc(db, "settings", "storeConfig"), {
+                    announcement: document.getElementById('settingAnnouncement').value.trim(),
+                    whatsapp: document.getElementById('settingWhatsapp').value.trim().replace(/[^0-9]/g, "")
+                }, { merge: true });
+                alert("Store banner & WhatsApp settings updated live!");
+            } catch (err) {
+                alert("Error saving settings: " + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Save Store Settings Live";
             }
         });
 
         window.deleteProduct = async function(docId) {
             if (!isAdminUser) return;
-            if (confirm("Delete this product from the store?")) {
+            if (confirm("Delete this product permanently from the store?")) {
                 await deleteDoc(doc(db, "products", docId));
             }
         };
 
-        function subscribeToProducts() {
+        function subscribeToStoreData() {
             onSnapshot(collection(db, "products"), (snapshot) => {
                 liveProducts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                updateAdminDashboardStats();
+                renderAdminInventoryTable();
                 renderProducts();
             }, (err) => {
                 console.warn("Firestore read fallback:", err.message);
                 renderProducts();
+            });
+
+            onSnapshot(doc(db, "settings", "storeConfig"), (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    if (data.announcement) {
+                        document.getElementById('topAnnouncementBar').textContent = data.announcement;
+                        document.getElementById('settingAnnouncement').value = data.announcement;
+                    }
+                    if (data.whatsapp) {
+                        activeWhatsappNumber = data.whatsapp;
+                        document.getElementById('settingWhatsapp').value = data.whatsapp;
+                        document.getElementById('footerWhatsappText').textContent = `Direct WhatsApp Concierge: +${data.whatsapp}`;
+                    }
+                }
             });
         }
 
@@ -754,7 +1140,6 @@
             renderProducts();
         }
 
-        // Handle Google Redirect result if mobile browser used redirect
         getRedirectResult(auth).then((result) => {
             if (result && result.user) {
                 applySignedInState(result.user.email);
@@ -764,9 +1149,8 @@
             showAlert(formatFirebaseError(err));
         });
 
-        // Render catalog & subscribe to Firestore immediately
         renderProducts();
-        subscribeToProducts();
+        subscribeToStoreData();
 
         onAuthStateChanged(auth, (user) => {
             if (user) {
@@ -781,7 +1165,6 @@
             }
         });
 
-        // Email & Password Login / Sign Up
         document.getElementById('authForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const email = document.getElementById('emailInput').value.trim();
@@ -804,7 +1187,6 @@
             }
         });
 
-        // Google Sign-In with automatic mobile Redirect fallback
         document.getElementById('googleLoginBtn').addEventListener('click', async () => {
             const provider = new GoogleAuthProvider();
             try {
