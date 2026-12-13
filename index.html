@@ -3,21 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Grace Shopping Mall WGL</title>
+  <title>Grace Shopping Mall WGL — Luxury Fashion & Lifestyle</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --emerald-dark: #042f24;
+      --emerald-deep: #03261d;
       --emerald: #064e3b;
-      --emerald-light: #0d6e54;
-      --gold: #d4af37;
-      --gold-light: #f3d98b;
-      --cream: #faf8f2;
-      --text-dark: #14241e;
-      --text-muted: #5a6b65;
-      --white: #ffffff;
-      --shadow: 0 10px 25px rgba(4, 47, 36, 0.12);
+      --emerald-mid: #0a6850;
+      --champagne: #d4af37;
+      --champagne-soft: #f5e6b8;
+      --ivory: #fbf9f4;
+      --card-bg: #ffffff;
+      --ink: #13221d;
+      --muted: #5c6f68;
+      --border: #e6dfd0;
+      --shadow: 0 12px 28px rgba(3, 38, 29, 0.08);
     }
 
     * {
@@ -28,258 +29,328 @@
     }
 
     body {
-      font-family: 'Poppins', sans-serif;
-      background-color: var(--cream);
-      color: var(--text-dark);
-      padding-bottom: 80px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--ivory);
+      color: var(--ink);
+      padding-bottom: 85px;
+    }
+
+    /* Top Promo Strip */
+    .promo-strip {
+      background: var(--emerald-deep);
+      color: var(--champagne-soft);
+      text-align: center;
+      font-size: 0.74rem;
+      padding: 6px 12px;
+      letter-spacing: 0.6px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
     }
 
     /* Header */
     header {
-      background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
-      color: var(--white);
-      padding: 14px 18px;
+      background: linear-gradient(135deg, var(--emerald-deep), var(--emerald));
+      color: #fff;
+      padding: 13px 16px;
       position: sticky;
       top: 0;
       z-index: 100;
-      border-bottom: 2px solid var(--gold);
+      border-bottom: 2px solid var(--champagne);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
+      gap: 8px;
     }
 
     .brand h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.25rem;
-      color: var(--gold-light);
-      letter-spacing: 0.4px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--champagne-soft);
+      line-height: 1.1;
     }
 
     .brand span {
-      font-size: 0.7rem;
-      color: #cce3dc;
-      letter-spacing: 1px;
+      font-size: 0.68rem;
+      color: #b8d8ce;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
     }
 
-    .header-actions {
+    .nav-actions {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
     }
 
-    .icon-btn {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid var(--gold);
-      color: var(--gold-light);
-      padding: 7px 11px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 500;
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid var(--champagne);
+      color: var(--champagne-soft);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 5px;
-      max-width: 145px;
+      gap: 4px;
+      max-width: 120px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .cart-badge {
-      background: var(--gold);
-      color: var(--emerald-dark);
+    .pill-btn.active-wish {
+      background: var(--champagne);
+      color: var(--emerald-deep);
+    }
+
+    .badge {
+      background: var(--champagne);
+      color: var(--emerald-deep);
       font-weight: 700;
       padding: 1px 6px;
       border-radius: 50px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
     }
 
     /* Hero Banner */
     .hero {
-      background: linear-gradient(rgba(4, 47, 36, 0.88), rgba(6, 78, 59, 0.92)),
-                  url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=80') center/cover;
-      color: var(--white);
-      padding: 26px 18px;
+      background: linear-gradient(rgba(3, 38, 29, 0.84), rgba(6, 78, 59, 0.88)),
+                  url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80') center/cover;
+      color: #fff;
+      padding: 28px 18px;
       text-align: center;
-      border-bottom: 3px solid var(--gold);
+      border-bottom: 2px solid var(--champagne);
     }
 
     .hero h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
-      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      color: var(--champagne-soft);
       margin-bottom: 6px;
     }
 
     .hero p {
-      font-size: 0.85rem;
-      color: #e2f1ec;
-      max-width: 520px;
+      font-size: 0.84rem;
+      color: #dceee8;
+      max-width: 540px;
       margin: 0 auto 14px;
     }
 
-    .search-bar {
-      max-width: 480px;
+    .search-wrap {
+      max-width: 500px;
       margin: 0 auto;
       display: flex;
-      background: var(--white);
-      border-radius: 50px;
+      background: #fff;
+      border-radius: 999px;
       padding: 4px 14px;
-      border: 1.5px solid var(--gold);
+      border: 1.5px solid var(--champagne);
     }
 
-    .search-bar input {
+    .search-wrap input {
       border: none;
       outline: none;
       width: 100%;
-      padding: 8px 6px;
+      padding: 7px 6px;
       font-family: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
-    /* Category Pills */
-    .categories {
+    /* Category Bar */
+    .cat-bar {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       padding: 12px 16px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
       scrollbar-width: none;
-      background: var(--white);
-      border-bottom: 1px solid #e5e0d3;
     }
 
-    .categories::-webkit-scrollbar {
+    .cat-bar::-webkit-scrollbar {
       display: none;
     }
 
-    .cat-btn {
-      padding: 7px 15px;
-      border-radius: 50px;
+    .cat-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
       border: 1px solid var(--emerald);
       background: transparent;
       color: var(--emerald);
-      font-size: 0.82rem;
-      font-weight: 500;
+      font-size: 0.8rem;
+      font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
     }
 
-    .cat-btn.active {
+    .cat-chip.active {
       background: var(--emerald);
-      color: var(--gold-light);
+      color: var(--champagne-soft);
     }
 
-    /* Product Grid */
+    /* Lookbook 4:5 Product Grid */
     .container {
-      max-width: 1100px;
+      max-width: 1160px;
       margin: 18px auto;
-      padding: 0 16px;
+      padding: 0 14px;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
     }
 
-    @media (min-width: 600px) {
+    @media (min-width: 680px) {
       .grid {
-        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-        gap: 20px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+
+    @media (min-width: 980px) {
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
       }
     }
 
     .card {
-      background: var(--white);
+      background: var(--card-bg);
       border-radius: 14px;
       overflow: hidden;
-      border: 1px solid #eae4d3;
+      border: 1px solid var(--border);
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      position: relative;
     }
 
-    .card-img {
+    .img-box {
+      position: relative;
       width: 100%;
-      height: 170px;
-      object-fit: cover;
+      aspect-ratio: 4 / 5;
       background: #eef3f1;
+      overflow: hidden;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .wish-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--champagne);
+      background: rgba(3, 38, 29, 0.78);
+      color: #fff;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wish-btn.liked {
+      background: var(--champagne);
+      color: var(--emerald-deep);
     }
 
     .card-body {
-      padding: 12px;
+      padding: 11px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       flex-grow: 1;
     }
 
     .card-cat {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       text-transform: uppercase;
-      color: var(--emerald-light);
-      font-weight: 600;
-      letter-spacing: 0.6px;
+      color: var(--emerald-mid);
+      font-weight: 700;
+      letter-spacing: 0.5px;
     }
 
     .card-title {
-      font-size: 0.94rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      color: var(--text-dark);
       line-height: 1.3;
+      color: var(--ink);
     }
 
     .card-price {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--emerald);
     }
 
-    .card-actions {
+    .size-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin: 4px 0;
+    }
+
+    .size-pill {
+      font-size: 0.68rem;
+      padding: 3px 7px;
+      border-radius: 5px;
+      border: 1px solid #cbd5d1;
+      background: #f8faf9;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .size-pill.selected {
+      background: var(--emerald);
+      color: var(--champagne-soft);
+      border-color: var(--emerald);
+    }
+
+    .card-btns {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-top: 8px;
+      gap: 5px;
+      margin-top: auto;
+      padding-top: 6px;
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, var(--gold), #b99322);
-      color: var(--emerald-dark);
+      background: linear-gradient(135deg, var(--champagne), #b89122);
+      color: var(--emerald-deep);
       border: none;
-      padding: 9px;
+      padding: 8px;
       border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.82rem;
+      font-weight: 700;
+      font-size: 0.78rem;
       cursor: pointer;
     }
 
     .btn-emerald {
       background: var(--emerald);
-      color: var(--white);
+      color: #fff;
       border: none;
-      padding: 9px;
+      padding: 8px;
       border-radius: 8px;
-      font-weight: 500;
-      font-size: 0.82rem;
+      font-weight: 600;
+      font-size: 0.78rem;
       cursor: pointer;
     }
 
     .btn-outline {
-      background: var(--cream);
-      color: var(--emerald-dark);
+      background: var(--ivory);
+      color: var(--emerald-deep);
       border: 1.5px solid var(--emerald);
-      padding: 10px;
+      padding: 9px;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
     }
 
@@ -287,37 +358,17 @@
       background: #b91c1c;
       color: #fff;
       border: none;
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 6px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       cursor: pointer;
-    }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      margin: 14px 0;
-    }
-
-    .divider::before,
-    .divider::after {
-      content: "";
-      flex: 1;
-      border-bottom: 1px solid #e2ddd0;
-    }
-
-    .divider span {
-      padding: 0 10px;
     }
 
     /* Modals */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.62);
       display: none;
       justify-content: center;
       align-items: flex-end;
@@ -335,181 +386,244 @@
     }
 
     .modal {
-      background: var(--white);
+      background: #fff;
       width: 100%;
       max-width: 460px;
       max-height: 88vh;
       overflow-y: auto;
       border-radius: 18px 18px 0 0;
       padding: 20px;
-      border-top: 3px solid var(--gold);
+      border-top: 3px solid var(--champagne);
     }
 
     @media (min-width: 600px) {
       .modal {
         border-radius: 16px;
-        border: 2px solid var(--gold);
+        border: 2px solid var(--champagne);
       }
     }
 
-    .modal-header {
+    .modal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
       padding-bottom: 10px;
+      margin-bottom: 14px;
       border-bottom: 1px solid #eee;
     }
 
-    .modal-header h3 {
-      font-family: 'Playfair Display', serif;
+    .modal-head h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
       color: var(--emerald);
     }
 
     .close-btn {
       background: none;
       border: none;
-      font-size: 1.4rem;
+      font-size: 1.5rem;
       cursor: pointer;
-      color: var(--text-muted);
+      color: var(--muted);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.74rem;
+      margin: 14px 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid #e2ddd0;
+    }
+
+    .divider span {
+      padding: 0 10px;
     }
 
     .form-group {
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .form-group label {
       display: block;
-      font-size: 0.8rem;
-      font-weight: 500;
+      font-size: 0.78rem;
+      font-weight: 600;
       margin-bottom: 4px;
     }
 
     .form-group input,
     .form-group select {
       width: 100%;
-      padding: 9px 12px;
+      padding: 9px 11px;
       border: 1px solid #ccc;
       border-radius: 8px;
       font-family: inherit;
+      font-size: 0.86rem;
     }
 
-    .cart-item {
+    .cart-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 0;
+      padding: 9px 0;
       border-bottom: 1px solid #eee;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
 
-    .cart-total {
+    .promo-row {
+      display: flex;
+      gap: 6px;
+      margin: 12px 0;
+    }
+
+    .promo-row input {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+
+    .summary-box {
+      background: var(--ivory);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+    }
+
+    .summary-line {
       display: flex;
       justify-content: space-between;
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin: 14px 0;
-      color: var(--emerald);
+      margin-bottom: 4px;
     }
 
-    /* Toast */
+    .summary-line.total {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--emerald);
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
+      margin-top: 6px;
+    }
+
     #toast {
       position: fixed;
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--emerald-dark);
-      color: var(--gold-light);
-      border: 1px solid var(--gold);
-      padding: 10px 20px;
+      background: var(--emerald-deep);
+      color: var(--champagne-soft);
+      border: 1px solid var(--champagne);
+      padding: 9px 18px;
       border-radius: 50px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       display: none;
       z-index: 300;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
       white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
     }
   </style>
 </head>
 <body>
 
+  <div class="promo-strip">
+    Use Code <strong>GRACE10</strong> for 10% OFF • Free Delivery in Warangal &amp; Hanamkonda
+  </div>
+
   <header>
     <div class="brand">
       <h1>Grace Shopping Mall</h1>
-      <span>Warangal • Premium Store</span>
+      <span>Warangal • Couture &amp; Fashion</span>
     </div>
-    <div class="header-actions">
-      <button class="icon-btn" id="accountBtn" onclick="openModal('authModal')">Sign In</button>
-      <button class="icon-btn" onclick="openModal('cartModal')">
-        Bag <span class="cart-badge" id="cartCount">0</span>
+    <div class="nav-actions">
+      <button class="pill-btn" id="wishFilterBtn" onclick="toggleWishlistView()">&#9825;</button>
+      <button class="pill-btn" id="accountBtn" onclick="openModal('authModal')">Sign In</button>
+      <button class="pill-btn" onclick="openModal('cartModal')">
+        Bag <span class="badge" id="cartCount">0</span>
       </button>
     </div>
   </header>
 
   <section class="hero">
-    <h2>Elegance & Everyday Essentials</h2>
-    <p>Explore curated fashion, ethnic wear, accessories, and lifestyle collections in Warangal.</p>
-    <div class="search-bar">
-      <input type="text" id="searchInput" placeholder="Search sarees, kurtis, menswear, gifts..." oninput="renderProducts()" />
+    <h2>Curated Fashion for Every Occasion</h2>
+    <p>Bridal sarees, festive kurtis, designer menswear, western outfits &amp; kidswear in Warangal.</p>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search sarees, lehengas, shirts, dresses..." oninput="renderProducts()" />
     </div>
   </section>
 
-  <div class="categories" id="categoryBar">
-    <button class="cat-btn active" onclick="setCategory('All', this)">All</button>
-    <button class="cat-btn" onclick="setCategory('Ethnic Wear', this)">Ethnic Wear</button>
-    <button class="cat-btn" onclick="setCategory('Menswear', this)">Menswear</button>
-    <button class="cat-btn" onclick="setCategory('Kids', this)">Kids</button>
-    <button class="cat-btn" onclick="setCategory('Accessories', this)">Accessories</button>
+  <div class="cat-bar">
+    <button class="cat-chip active" onclick="setCategory('All', this)">All Collections</button>
+    <button class="cat-chip" onclick="setCategory('Sarees & Silks', this)">Sarees &amp; Silks</button>
+    <button class="cat-chip" onclick="setCategory('Women Ethnic', this)">Women Ethnic</button>
+    <button class="cat-chip" onclick="setCategory('Western Wear', this)">Western Wear</button>
+    <button class="cat-chip" onclick="setCategory('Menswear', this)">Menswear</button>
+    <button class="cat-chip" onclick="setCategory('Kidswear', this)">Kidswear</button>
   </div>
 
   <main class="container">
     <div class="grid" id="productGrid"></div>
   </main>
 
-  <!-- Cart Modal -->
+  <!-- Cart & Checkout Modal -->
   <div class="overlay" id="cartModal">
     <div class="modal">
-      <div class="modal-header">
-        <h3>Your Shopping Bag</h3>
+      <div class="modal-head">
+        <h3>Shopping Bag</h3>
         <button class="close-btn" onclick="closeModal('cartModal')">&times;</button>
       </div>
       <div id="cartItems"></div>
-      <div class="cart-total">
-        <span>Total Amount</span>
-        <span id="cartTotal">₹0</span>
+
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Promo code (try GRACE10)" />
+        <button class="btn-gold" onclick="applyPromo()">Apply</button>
       </div>
+
+      <div class="summary-box">
+        <div class="summary-line"><span>Subtotal</span><span id="subTotal">₹0</span></div>
+        <div class="summary-line"><span>Discount</span><span id="discountAmt">-₹0</span></div>
+        <div class="summary-line total"><span>Total Payable</span><span id="cartTotal">₹0</span></div>
+      </div>
+
       <div class="form-group">
-        <label>Your Name</label>
-        <input type="text" id="custName" placeholder="Enter your full name" />
+        <label>Customer Name</label>
+        <input type="text" id="custName" placeholder="Your full name" />
       </div>
       <div class="form-group">
         <label>Delivery Address (Warangal / Hanamkonda)</label>
-        <input type="text" id="custAddress" placeholder="House no, Street, Area" />
+        <input type="text" id="custAddress" placeholder="House No, Colony, Landmark" />
       </div>
-      <button class="btn-emerald" style="width:100%; padding:12px; font-size:0.95rem;" onclick="checkoutWhatsApp()">
-        Order via WhatsApp
+      <button class="btn-emerald" style="width:100%; padding:12px; font-size:0.92rem;" onclick="checkoutWhatsApp()">
+        Place Order via WhatsApp
       </button>
     </div>
   </div>
 
-  <!-- Sign In / Guest / Admin Modal -->
+  <!-- Guest / Email / Owner Sign-In Modal -->
   <div class="overlay" id="authModal">
     <div class="modal">
-      <div class="modal-header">
-        <h3 id="authModalTitle">Welcome to Grace Mall</h3>
+      <div class="modal-head">
+        <h3 id="authModalTitle">Sign In to Grace Mall</h3>
         <button class="close-btn" onclick="closeModal('authModal')">&times;</button>
       </div>
 
-      <!-- Step 1: Guest or Email Sign-In -->
       <div id="authLoginSection">
-        <button class="btn-gold" style="width:100%; padding:12px; font-size:0.92rem;" onclick="signInAsGuest()">
-          Continue as Guest (No Email Needed)
+        <button class="btn-gold" style="width:100%; padding:12px; font-size:0.9rem;" onclick="signInAsGuest()">
+          Continue as Guest (No Gmail or Password)
         </button>
 
         <div class="divider"><span>OR SIGN IN WITH EMAIL</span></div>
 
         <div class="form-group">
-          <label>Email ID (Customer or Store Owner)</label>
+          <label>Email ID (Shopper or Store Owner)</label>
           <input type="email" id="loginEmailInput" placeholder="Enter your email ID" />
         </div>
         <button class="btn-emerald" style="width:100%; padding:11px;" onclick="signInWithEmail()">
@@ -517,7 +631,6 @@
         </button>
       </div>
 
-      <!-- Signed-In Customer / Guest Profile View -->
       <div id="userProfileSection" style="display:none;">
         <p style="font-size:0.88rem; margin-bottom:14px;">
           Signed in as <strong id="activeUserLabel" style="color:var(--emerald);"></strong>
@@ -527,37 +640,41 @@
         </button>
       </div>
 
-      <!-- Admin Owner Console View -->
       <div id="adminDashboardSection" style="display:none;">
-        <p style="font-size:0.8rem; color:var(--emerald); margin-bottom:10px;">
-          Owner Console: <strong id="adminEmailDisplay"></strong>
+        <p style="font-size:0.78rem; color:var(--emerald); margin-bottom:10px;">
+          Owner Studio: <strong id="adminEmailDisplay"></strong>
         </p>
         <div class="form-group">
-          <label>Product Name</label>
-          <input type="text" id="prodName" placeholder="e.g., Kanchipuram Silk Saree" />
+          <label>Clothing / Item Name</label>
+          <input type="text" id="prodName" placeholder="e.g., Gadwal Handloom Silk Saree" />
         </div>
         <div class="form-group">
           <label>Category</label>
           <select id="prodCategory">
-            <option value="Ethnic Wear">Ethnic Wear</option>
+            <option value="Sarees & Silks">Sarees &amp; Silks</option>
+            <option value="Women Ethnic">Women Ethnic</option>
+            <option value="Western Wear">Western Wear</option>
             <option value="Menswear">Menswear</option>
-            <option value="Kids">Kids</option>
-            <option value="Accessories">Accessories</option>
+            <option value="Kidswear">Kidswear</option>
           </select>
         </div>
         <div class="form-group">
           <label>Price (₹)</label>
-          <input type="number" id="prodPrice" placeholder="e.g., 2499" />
+          <input type="number" id="prodPrice" placeholder="e.g., 2899" />
+        </div>
+        <div class="form-group">
+          <label>Available Sizes (comma separated)</label>
+          <input type="text" id="prodSizes" value="S, M, L, XL" />
         </div>
         <div class="form-group">
           <label>Image URL</label>
           <input type="url" id="prodImage" placeholder="https://..." />
         </div>
         <button class="btn-gold" style="width:100%; padding:10px; margin-bottom:10px;" onclick="addProduct()">
-          + Add Product to Store
+          + Add Outfit to Catalog
         </button>
         <button class="btn-outline" style="width:100%;" onclick="signOutUser()">
-          Sign Out of Owner Console
+          Sign Out of Owner Studio
         </button>
       </div>
     </div>
@@ -569,81 +686,130 @@
     const ADMIN_EMAILS = ["damerajona@gmail.com", "jonathanjonathan75213@gmail.com"];
     const STORE_WHATSAPP = "919000000000"; // Replace with Grace Shopping Mall WGL WhatsApp number
 
-    const defaultProducts = [
+    const defaultCatalog = [
       {
-        id: "1",
-        name: "Emerald & Gold Banarasi Silk Saree",
-        category: "Ethnic Wear",
-        price: 3499,
-        image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80"
+        id: "c1",
+        name: "Emerald & Zari Banarasi Silk Saree",
+        category: "Sarees & Silks",
+        price: 3899,
+        sizes: ["Free Size"],
+        image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80"
       },
       {
-        id: "2",
-        name: "Royal Gold Embroidered Sherwani Set",
+        id: "c2",
+        name: "Royal Bridal Velvet & Gold Lehenga",
+        category: "Women Ethnic",
+        price: 5499,
+        sizes: ["S", "M", "L", "XL"],
+        image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "c3",
+        name: "Festive Anarkali Suit with Dupatta",
+        category: "Women Ethnic",
+        price: 2199,
+        sizes: ["S", "M", "L", "XL", "XXL"],
+        image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "c4",
+        name: "Kanchipuram Temple Border Pattu Saree",
+        category: "Sarees & Silks",
+        price: 4599,
+        sizes: ["Free Size"],
+        image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "c5",
+        name: "Mens Gold Embroidered Silk Sherwani",
         category: "Menswear",
-        price: 4299,
-        image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=600&q=80"
+        price: 4499,
+        sizes: ["M", "L", "XL", "XXL"],
+        image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=700&q=80"
       },
       {
-        id: "3",
-        name: "Festive Designer Anarkali Kurti",
-        category: "Ethnic Wear",
-        price: 1799,
-        image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80"
+        id: "c6",
+        name: "Mens Classic Linen Festive Kurta Set",
+        category: "Menswear",
+        price: 1699,
+        sizes: ["S", "M", "L", "XL"],
+        image: "https://images.unsplash.com/photo-1622122201714-77da0ca8e5d2?auto=format&fit=crop&w=700&q=80"
       },
       {
-        id: "4",
-        name: "Kids Traditional Pattu Lehenga",
-        category: "Kids",
+        id: "c7",
+        name: "Emerald Satin Evening Midi Dress",
+        category: "Western Wear",
+        price: 1899,
+        sizes: ["XS", "S", "M", "L"],
+        image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "c8",
+        name: "Tailored Blazer & Co-ord Trouser Set",
+        category: "Western Wear",
+        price: 2599,
+        sizes: ["S", "M", "L", "XL"],
+        image: "https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: "c9",
+        name: "Kids Festive Pattu Pavadai Lehenga",
+        category: "Kidswear",
         price: 1499,
-        image: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=600&q=80"
+        sizes: ["2-4Y", "5-7Y", "8-10Y"],
+        image: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=700&q=80"
       },
       {
-        id: "5",
-        name: "Antique Temple Gold Choker Set",
-        category: "Accessories",
-        price: 1299,
-        image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80"
+        id: "c10",
+        name: "Boys Ethnic Nehru Jacket & Kurta Set",
+        category: "Kidswear",
+        price: 1349,
+        sizes: ["2-4Y", "5-7Y", "8-10Y"],
+        image: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=700&q=80"
       }
     ];
 
-    let products = JSON.parse(localStorage.getItem("grace_products")) || defaultProducts;
+    let products = JSON.parse(localStorage.getItem("grace_fashion_catalog")) || defaultCatalog;
     let cart = JSON.parse(localStorage.getItem("grace_cart")) || [];
+    let wishlist = JSON.parse(localStorage.getItem("grace_wishlist")) || [];
     let currentUser = JSON.parse(localStorage.getItem("grace_user")) || null;
+    let selectedSizes = {};
     let currentCategory = "All";
+    let showWishlistOnly = false;
+    let promoDiscountRate = 0;
     let isAdmin = currentUser && currentUser.role === "admin";
 
     function showToast(msg) {
-      const toast = document.getElementById("toast");
-      if (!toast) return;
-      toast.textContent = msg;
-      toast.style.display = "block";
-      setTimeout(() => { toast.style.display = "none"; }, 2500);
+      const t = document.getElementById("toast");
+      if (!t) return;
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 2400);
     }
 
     function updateAuthUI() {
-      const accountBtn = document.getElementById("accountBtn");
+      const btn = document.getElementById("accountBtn");
       const loginSec = document.getElementById("authLoginSection");
       const profileSec = document.getElementById("userProfileSection");
       const adminSec = document.getElementById("adminDashboardSection");
-      const modalTitle = document.getElementById("authModalTitle");
+      const title = document.getElementById("authModalTitle");
 
       if (!currentUser) {
-        accountBtn.textContent = "Sign In";
-        modalTitle.textContent = "Welcome to Grace Mall";
+        btn.textContent = "Sign In";
+        title.textContent = "Sign In to Grace Mall";
         loginSec.style.display = "block";
         profileSec.style.display = "none";
         adminSec.style.display = "none";
       } else if (currentUser.role === "admin") {
-        accountBtn.textContent = "Owner";
-        modalTitle.textContent = "Store Owner Console";
+        btn.textContent = "Owner";
+        title.textContent = "Owner Fashion Studio";
         loginSec.style.display = "none";
         profileSec.style.display = "none";
         adminSec.style.display = "block";
         document.getElementById("adminEmailDisplay").textContent = currentUser.label;
       } else {
-        accountBtn.textContent = currentUser.label;
-        modalTitle.textContent = "Your Account";
+        btn.textContent = currentUser.label;
+        title.textContent = "Your Account";
         loginSec.style.display = "none";
         profileSec.style.display = "block";
         adminSec.style.display = "none";
@@ -652,12 +818,9 @@
     }
 
     function signInAsGuest() {
-      const guestCode = Math.floor(1000 + Math.random() * 9000);
+      const code = Math.floor(1000 + Math.random() * 9000);
       isAdmin = false;
-      currentUser = {
-        role: "guest",
-        label: "Guest #" + guestCode
-      };
+      currentUser = { role: "guest", label: "Guest #" + code };
       localStorage.setItem("grace_user", JSON.stringify(currentUser));
       updateAuthUI();
       renderProducts();
@@ -666,21 +829,18 @@
     }
 
     function signInWithEmail() {
-      const emailInput = document.getElementById("loginEmailInput");
-      const email = emailInput.value.trim().toLowerCase();
-
+      const email = document.getElementById("loginEmailInput").value.trim().toLowerCase();
       if (!email || !email.includes("@")) {
         showToast("Enter a valid email ID or tap Continue as Guest");
         return;
       }
-
       if (ADMIN_EMAILS.includes(email)) {
         isAdmin = true;
         currentUser = { role: "admin", label: email };
         localStorage.setItem("grace_user", JSON.stringify(currentUser));
         updateAuthUI();
         renderProducts();
-        showToast("Admin access unlocked");
+        showToast("Owner Studio unlocked");
       } else {
         isAdmin = false;
         currentUser = { role: "customer", label: email };
@@ -702,100 +862,165 @@
       showToast("Signed out");
     }
 
-    function setCategory(cat, btn) {
+    function setCategory(cat, el) {
       currentCategory = cat;
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+      showWishlistOnly = false;
+      document.getElementById("wishFilterBtn").classList.remove("active-wish");
+      document.querySelectorAll(".cat-chip").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+      renderProducts();
+    }
+
+    function toggleWishlistView() {
+      showWishlistOnly = !showWishlistOnly;
+      document.getElementById("wishFilterBtn").classList.toggle("active-wish", showWishlistOnly);
+      renderProducts();
+    }
+
+    function toggleWish(id) {
+      if (wishlist.includes(id)) {
+        wishlist = wishlist.filter(w => w !== id);
+        showToast("Removed from wishlist");
+      } else {
+        wishlist.push(id);
+        showToast("Saved to wishlist");
+      }
+      localStorage.setItem("grace_wishlist", JSON.stringify(wishlist));
+      renderProducts();
+    }
+
+    function pickSize(prodId, size) {
+      selectedSizes[prodId] = size;
       renderProducts();
     }
 
     function renderProducts() {
       const grid = document.getElementById("productGrid");
-      const query = document.getElementById("searchInput").value.toLowerCase();
+      const q = document.getElementById("searchInput").value.toLowerCase();
 
-      const filtered = products.filter(p => {
-        const matchesCat = currentCategory === "All" || p.category === currentCategory;
-        const matchesQuery = p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
-        return matchesCat && matchesQuery;
+      const list = products.filter(p => {
+        const matchWish = !showWishlistOnly || wishlist.includes(p.id);
+        const matchCat = currentCategory === "All" || p.category === currentCategory;
+        const matchQ = p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchWish && matchCat && matchQ;
       });
 
-      grid.innerHTML = filtered.map(p => `
-        <div class="card">
-          <img src="${p.image}" alt="${p.name}" class="card-img" onerror="this.src='https://via.placeholder.com/400x300/064e3b/d4af37?text=Grace+Mall'" />
-          <div class="card-body">
-            <span class="card-cat">${p.category}</span>
-            <div class="card-title">${p.name}</div>
-            <div class="card-price">₹${Number(p.price).toLocaleString("en-IN")}</div>
-            <div class="card-actions">
-              <button class="btn-gold" onclick="addToCart('${p.id}')">Add to Bag</button>
-              <button class="btn-emerald" onclick="quickWhatsApp('${p.name}', ${p.price})">Order on WhatsApp</button>
-              ${isAdmin ? `<button class="btn-danger" onclick="deleteProduct('${p.id}')">Delete Item</button>` : ""}
+      if (list.length === 0) {
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:28px 0;">No outfits match your selection.</p>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const activeSize = selectedSizes[p.id] || p.sizes[0];
+        const isLiked = wishlist.includes(p.id);
+        return `
+          <div class="card">
+            <div class="img-box">
+              <img src="${p.image}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/400x500/064e3b/d4af37?text=Grace+Mall'" />
+              <button class="wish-btn ${isLiked ? "liked" : ""}" onclick="toggleWish('${p.id}')">${isLiked ? "&#9829;" : "&#9825;"}</button>
+            </div>
+            <div class="card-body">
+              <span class="card-cat">${p.category}</span>
+              <div class="card-title">${p.name}</div>
+              <div class="card-price">₹${Number(p.price).toLocaleString("en-IN")}</div>
+              <div class="size-row">
+                ${p.sizes.map(sz => `
+                  <button class="size-pill ${activeSize === sz ? "selected" : ""}" onclick="pickSize('${p.id}', '${sz}')">${sz}</button>
+                `).join("")}
+              </div>
+              <div class="card-btns">
+                <button class="btn-gold" onclick="addToCart('${p.id}')">Add to Bag (${activeSize})</button>
+                <button class="btn-emerald" onclick="quickWhatsApp('${p.id}')">Order on WhatsApp</button>
+                ${isAdmin ? `<button class="btn-danger" onclick="deleteProduct('${p.id}')">Remove Outfit</button>` : ""}
+              </div>
             </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function addToCart(id) {
       const item = products.find(p => p.id === id);
       if (!item) return;
-      const existing = cart.find(c => c.id === id);
+      const size = selectedSizes[id] || item.sizes[0];
+      const key = id + "_" + size;
+      const existing = cart.find(c => c.key === key);
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({ ...item, qty: 1 });
+        cart.push({ key, id: item.id, name: item.name, price: item.price, size, qty: 1 });
       }
       saveCart();
-      showToast("Added to your bag");
+      showToast(`Added ${item.name} (${size})`);
     }
 
-    function removeFromCart(id) {
-      cart = cart.filter(c => c.id !== id);
+    function removeFromCart(key) {
+      cart = cart.filter(c => c.key !== key);
       saveCart();
       renderCart();
     }
 
     function saveCart() {
       localStorage.setItem("grace_cart", JSON.stringify(cart));
-      const count = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    function applyPromo() {
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      if (code === "GRACE10") {
+        promoDiscountRate = 0.10;
+        showToast("GRACE10 applied (10% OFF)");
+      } else {
+        promoDiscountRate = 0;
+        showToast("Invalid promo code");
+      }
+      renderCart();
     }
 
     function renderCart() {
-      const container = document.getElementById("cartItems");
-      const totalEl = document.getElementById("cartTotal");
-
+      const box = document.getElementById("cartItems");
       if (currentUser && currentUser.role === "customer" && !document.getElementById("custName").value) {
         document.getElementById("custName").value = currentUser.label.split("@")[0];
       }
 
       if (cart.length === 0) {
-        container.innerHTML = `<p style="color:var(--text-muted); font-size:0.88rem; padding:12px 0;">Your shopping bag is empty.</p>`;
-        totalEl.textContent = "₹0";
+        box.innerHTML = `<p style="color:var(--muted); font-size:0.86rem; padding:10px 0;">Your shopping bag is empty.</p>`;
+        document.getElementById("subTotal").textContent = "₹0";
+        document.getElementById("discountAmt").textContent = "-₹0";
+        document.getElementById("cartTotal").textContent = "₹0";
         return;
       }
 
-      let total = 0;
-      container.innerHTML = cart.map(item => {
-        total += item.price * item.qty;
+      let sub = 0;
+      box.innerHTML = cart.map(item => {
+        sub += item.price * item.qty;
         return `
-          <div class="cart-item">
+          <div class="cart-row">
             <div>
-              <strong>${item.name}</strong><br/>
-              <small>₹${item.price} &times; ${item.qty}</small>
+              <strong>${item.name}</strong> <span style="color:var(--emerald); font-size:0.78rem;">[${item.size}]</span><br/>
+              <small>₹${item.price.toLocaleString("en-IN")} &times; ${item.qty}</small>
             </div>
-            <button class="btn-danger" onclick="removeFromCart('${item.id}')">Remove</button>
+            <button class="btn-danger" onclick="removeFromCart('${item.key}')">Remove</button>
           </div>
         `;
       }).join("");
 
-      totalEl.textContent = "₹" + total.toLocaleString("en-IN");
+      const discount = Math.round(sub * promoDiscountRate);
+      const total = sub - discount;
+      document.getElementById("subTotal").textContent = "₹" + sub.toLocaleString("en-IN");
+      document.getElementById("discountAmt").textContent = "-₹" + discount.toLocaleString("en-IN");
+      document.getElementById("cartTotal").textContent = "₹" + total.toLocaleString("en-IN");
     }
 
-    function quickWhatsApp(name, price) {
-      const buyer = currentUser ? `\n*Account:* ${currentUser.label}` : "\n*Account:* Guest";
-      const text = encodeURIComponent(`Hello Grace Shopping Mall WGL! I would like to order:\n• ${name} (₹${price})${buyer}`);
-      window.open(`https://wa.me/${STORE_WHATSAPP}?text=${text}`, "_blank");
+    function quickWhatsApp(id) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+      const size = selectedSizes[id] || item.sizes[0];
+      const buyer = currentUser ? currentUser.label : "Guest";
+      const msg = encodeURIComponent(
+        `Hello Grace Shopping Mall WGL! I want to order:\n• ${item.name} (Size: ${size}) — ₹${item.price}\n• Account: ${buyer}`
+      );
+      window.open(`https://wa.me/${STORE_WHATSAPP}?text=${msg}`, "_blank");
     }
 
     function checkoutWhatsApp() {
@@ -803,17 +1028,21 @@
         showToast("Your bag is empty");
         return;
       }
-      const name = document.getElementById("custName").value.trim() || (currentUser ? currentUser.label : "Guest Customer");
-      const accountLine = currentUser ? `\n*Account:* ${currentUser.label}` : "\n*Account:* Guest";
-      const address = document.getElementById("custAddress").value.trim() || "Warangal";
-      let total = 0;
+      const name = document.getElementById("custName").value.trim() || (currentUser ? currentUser.label : "Guest Shopper");
+      const account = currentUser ? currentUser.label : "Guest";
+      const addr = document.getElementById("custAddress").value.trim() || "Warangal";
+
+      let sub = 0;
       const lines = cart.map(item => {
-        total += item.price * item.qty;
-        return `• ${item.name} x${item.qty} = ₹${item.price * item.qty}`;
+        sub += item.price * item.qty;
+        return `• ${item.name} [${item.size}] x${item.qty} = ₹${item.price * item.qty}`;
       }).join("\n");
 
+      const discount = Math.round(sub * promoDiscountRate);
+      const total = sub - discount;
+
       const msg = encodeURIComponent(
-        `*New Order - Grace Shopping Mall WGL*\n\n*Customer:* ${name}${accountLine}\n*Address:* ${address}\n\n*Items:*\n${lines}\n\n*Total:* ₹${total}`
+        `*New Order — Grace Shopping Mall WGL*\n\n*Customer:* ${name}\n*Account:* ${account}\n*Address:* ${addr}\n\n*Outfits:*\n${lines}\n\n*Subtotal:* ₹${sub}\n*Discount:* -₹${discount}\n*Total Payable:* ₹${total}`
       );
       window.open(`https://wa.me/${STORE_WHATSAPP}?text=${msg}`, "_blank");
     }
@@ -822,16 +1051,17 @@
       const name = document.getElementById("prodName").value.trim();
       const category = document.getElementById("prodCategory").value;
       const price = Number(document.getElementById("prodPrice").value);
-      const image = document.getElementById("prodImage").value.trim() || "https://via.placeholder.com/400x300/064e3b/d4af37?text=Grace+Mall";
+      const sizesRaw = document.getElementById("prodSizes").value.trim();
+      const image = document.getElementById("prodImage").value.trim() || "https://via.placeholder.com/400x500/064e3b/d4af37?text=Grace+Mall";
 
       if (!name || !price) {
-        showToast("Enter product name and price");
+        showToast("Enter outfit name and price");
         return;
       }
 
-      const newProd = { id: Date.now().toString(), name, category, price, image };
-      products.unshift(newProd);
-      localStorage.setItem("grace_products", JSON.stringify(products));
+      const sizes = sizesRaw ? sizesRaw.split(",").map(s => s.trim()).filter(Boolean) : ["Free Size"];
+      products.unshift({ id: "c_" + Date.now(), name, category, price, sizes, image });
+      localStorage.setItem("grace_fashion_catalog", JSON.stringify(products));
 
       document.getElementById("prodName").value = "";
       document.getElementById("prodPrice").value = "";
@@ -839,14 +1069,14 @@
 
       closeModal("authModal");
       renderProducts();
-      showToast("Product added!");
+      showToast("Outfit added to store!");
     }
 
     function deleteProduct(id) {
       products = products.filter(p => p.id !== id);
-      localStorage.setItem("grace_products", JSON.stringify(products));
+      localStorage.setItem("grace_fashion_catalog", JSON.stringify(products));
       renderProducts();
-      showToast("Product removed");
+      showToast("Outfit removed");
     }
 
     function openModal(id) {
