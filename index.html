@@ -35,7 +35,6 @@
       padding-bottom: 85px;
     }
 
-    /* Top Promo Strip */
     .promo-strip {
       background: var(--emerald-deep);
       color: var(--champagne-soft);
@@ -46,7 +45,6 @@
       border-bottom: 1px solid rgba(212, 175, 55, 0.35);
     }
 
-    /* Header */
     header {
       background: linear-gradient(135deg, var(--emerald-deep), var(--emerald));
       color: #fff;
@@ -113,12 +111,11 @@
       font-size: 0.7rem;
     }
 
-    /* Hero Banner */
     .hero {
       background: linear-gradient(rgba(3, 38, 29, 0.84), rgba(6, 78, 59, 0.88)),
                   url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80') center/cover;
       color: #fff;
-      padding: 28px 18px;
+      padding: 26px 18px;
       text-align: center;
       border-bottom: 2px solid var(--champagne);
     }
@@ -156,7 +153,6 @@
       font-size: 0.88rem;
     }
 
-    /* Category Bar */
     .cat-bar {
       display: flex;
       gap: 8px;
@@ -188,10 +184,20 @@
       color: var(--champagne-soft);
     }
 
-    /* Lookbook 4:5 Product Grid */
+    .catalog-meta {
+      max-width: 1160px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
     .container {
       max-width: 1160px;
-      margin: 18px auto;
+      margin: 12px auto 18px;
       padding: 0 14px;
     }
 
@@ -347,7 +353,7 @@
       background: var(--ivory);
       color: var(--emerald-deep);
       border: 1.5px solid var(--emerald);
-      padding: 9px;
+      padding: 9px 18px;
       border-radius: 8px;
       font-weight: 600;
       font-size: 0.82rem;
@@ -364,7 +370,6 @@
       cursor: pointer;
     }
 
-    /* Modals */
     .overlay {
       position: fixed;
       inset: 0;
@@ -535,7 +540,7 @@
 <body>
 
   <div class="promo-strip">
-    Use Code <strong>GRACE10</strong> for 10% OFF • Free Delivery in Warangal &amp; Hanamkonda
+    Use Code <strong>GRACE10</strong> for 10% OFF • 610 Outfits • Free Delivery in Warangal &amp; Hanamkonda
   </div>
 
   <header>
@@ -554,19 +559,24 @@
 
   <section class="hero">
     <h2>Curated Fashion for Every Occasion</h2>
-    <p>Bridal sarees, festive kurtis, designer menswear, western outfits &amp; kidswear in Warangal.</p>
+    <p>Explore 610 bridal sarees, festive kurtis, designer menswear, western outfits &amp; kidswear in Warangal.</p>
     <div class="search-wrap">
-      <input type="text" id="searchInput" placeholder="Search sarees, lehengas, shirts, dresses..." oninput="renderProducts()" />
+      <input type="text" id="searchInput" placeholder="Search 610 sarees, lehengas, shirts, dresses..." oninput="renderProducts()" />
     </div>
   </section>
 
   <div class="cat-bar">
-    <button class="cat-chip active" onclick="setCategory('All', this)">All Collections</button>
+    <button class="cat-chip active" onclick="setCategory('All', this)">All Collections (610)</button>
     <button class="cat-chip" onclick="setCategory('Sarees & Silks', this)">Sarees &amp; Silks</button>
     <button class="cat-chip" onclick="setCategory('Women Ethnic', this)">Women Ethnic</button>
     <button class="cat-chip" onclick="setCategory('Western Wear', this)">Western Wear</button>
     <button class="cat-chip" onclick="setCategory('Menswear', this)">Menswear</button>
     <button class="cat-chip" onclick="setCategory('Kidswear', this)">Kidswear</button>
+  </div>
+
+  <div class="catalog-meta">
+    <span id="catalogCountLabel">Showing 610 outfits</span>
+    <span id="catalogPageLabel"></span>
   </div>
 
   <main class="container">
@@ -686,7 +696,7 @@
     const ADMIN_EMAILS = ["damerajona@gmail.com", "jonathanjonathan75213@gmail.com"];
     const STORE_WHATSAPP = "919000000000"; // Replace with Grace Shopping Mall WGL WhatsApp number
 
-    const defaultCatalog = [
+    const signatureCatalog = [
       {
         id: "c1",
         name: "Emerald & Zari Banarasi Silk Saree",
@@ -741,358 +751,4 @@
         category: "Western Wear",
         price: 1899,
         sizes: ["XS", "S", "M", "L"],
-        image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80"
-      },
-      {
-        id: "c8",
-        name: "Tailored Blazer & Co-ord Trouser Set",
-        category: "Western Wear",
-        price: 2599,
-        sizes: ["S", "M", "L", "XL"],
-        image: "https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=700&q=80"
-      },
-      {
-        id: "c9",
-        name: "Kids Festive Pattu Pavadai Lehenga",
-        category: "Kidswear",
-        price: 1499,
-        sizes: ["2-4Y", "5-7Y", "8-10Y"],
-        image: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=700&q=80"
-      },
-      {
-        id: "c10",
-        name: "Boys Ethnic Nehru Jacket & Kurta Set",
-        category: "Kidswear",
-        price: 1349,
-        sizes: ["2-4Y", "5-7Y", "8-10Y"],
-        image: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=700&q=80"
-      }
-    ];
-
-    let products = JSON.parse(localStorage.getItem("grace_fashion_catalog")) || defaultCatalog;
-    let cart = JSON.parse(localStorage.getItem("grace_cart")) || [];
-    let wishlist = JSON.parse(localStorage.getItem("grace_wishlist")) || [];
-    let currentUser = JSON.parse(localStorage.getItem("grace_user")) || null;
-    let selectedSizes = {};
-    let currentCategory = "All";
-    let showWishlistOnly = false;
-    let promoDiscountRate = 0;
-    let isAdmin = currentUser && currentUser.role === "admin";
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      if (!t) return;
-      t.textContent = msg;
-      t.style.display = "block";
-      setTimeout(() => { t.style.display = "none"; }, 2400);
-    }
-
-    function updateAuthUI() {
-      const btn = document.getElementById("accountBtn");
-      const loginSec = document.getElementById("authLoginSection");
-      const profileSec = document.getElementById("userProfileSection");
-      const adminSec = document.getElementById("adminDashboardSection");
-      const title = document.getElementById("authModalTitle");
-
-      if (!currentUser) {
-        btn.textContent = "Sign In";
-        title.textContent = "Sign In to Grace Mall";
-        loginSec.style.display = "block";
-        profileSec.style.display = "none";
-        adminSec.style.display = "none";
-      } else if (currentUser.role === "admin") {
-        btn.textContent = "Owner";
-        title.textContent = "Owner Fashion Studio";
-        loginSec.style.display = "none";
-        profileSec.style.display = "none";
-        adminSec.style.display = "block";
-        document.getElementById("adminEmailDisplay").textContent = currentUser.label;
-      } else {
-        btn.textContent = currentUser.label;
-        title.textContent = "Your Account";
-        loginSec.style.display = "none";
-        profileSec.style.display = "block";
-        adminSec.style.display = "none";
-        document.getElementById("activeUserLabel").textContent = currentUser.label;
-      }
-    }
-
-    function signInAsGuest() {
-      const code = Math.floor(1000 + Math.random() * 9000);
-      isAdmin = false;
-      currentUser = { role: "guest", label: "Guest #" + code };
-      localStorage.setItem("grace_user", JSON.stringify(currentUser));
-      updateAuthUI();
-      renderProducts();
-      closeModal("authModal");
-      showToast("Signed in as " + currentUser.label);
-    }
-
-    function signInWithEmail() {
-      const email = document.getElementById("loginEmailInput").value.trim().toLowerCase();
-      if (!email || !email.includes("@")) {
-        showToast("Enter a valid email ID or tap Continue as Guest");
-        return;
-      }
-      if (ADMIN_EMAILS.includes(email)) {
-        isAdmin = true;
-        currentUser = { role: "admin", label: email };
-        localStorage.setItem("grace_user", JSON.stringify(currentUser));
-        updateAuthUI();
-        renderProducts();
-        showToast("Owner Studio unlocked");
-      } else {
-        isAdmin = false;
-        currentUser = { role: "customer", label: email };
-        localStorage.setItem("grace_user", JSON.stringify(currentUser));
-        updateAuthUI();
-        renderProducts();
-        closeModal("authModal");
-        showToast("Signed in as " + email);
-      }
-    }
-
-    function signOutUser() {
-      isAdmin = false;
-      currentUser = null;
-      localStorage.removeItem("grace_user");
-      document.getElementById("loginEmailInput").value = "";
-      updateAuthUI();
-      renderProducts();
-      showToast("Signed out");
-    }
-
-    function setCategory(cat, el) {
-      currentCategory = cat;
-      showWishlistOnly = false;
-      document.getElementById("wishFilterBtn").classList.remove("active-wish");
-      document.querySelectorAll(".cat-chip").forEach(c => c.classList.remove("active"));
-      el.classList.add("active");
-      renderProducts();
-    }
-
-    function toggleWishlistView() {
-      showWishlistOnly = !showWishlistOnly;
-      document.getElementById("wishFilterBtn").classList.toggle("active-wish", showWishlistOnly);
-      renderProducts();
-    }
-
-    function toggleWish(id) {
-      if (wishlist.includes(id)) {
-        wishlist = wishlist.filter(w => w !== id);
-        showToast("Removed from wishlist");
-      } else {
-        wishlist.push(id);
-        showToast("Saved to wishlist");
-      }
-      localStorage.setItem("grace_wishlist", JSON.stringify(wishlist));
-      renderProducts();
-    }
-
-    function pickSize(prodId, size) {
-      selectedSizes[prodId] = size;
-      renderProducts();
-    }
-
-    function renderProducts() {
-      const grid = document.getElementById("productGrid");
-      const q = document.getElementById("searchInput").value.toLowerCase();
-
-      const list = products.filter(p => {
-        const matchWish = !showWishlistOnly || wishlist.includes(p.id);
-        const matchCat = currentCategory === "All" || p.category === currentCategory;
-        const matchQ = p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
-        return matchWish && matchCat && matchQ;
-      });
-
-      if (list.length === 0) {
-        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:28px 0;">No outfits match your selection.</p>`;
-        return;
-      }
-
-      grid.innerHTML = list.map(p => {
-        const activeSize = selectedSizes[p.id] || p.sizes[0];
-        const isLiked = wishlist.includes(p.id);
-        return `
-          <div class="card">
-            <div class="img-box">
-              <img src="${p.image}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/400x500/064e3b/d4af37?text=Grace+Mall'" />
-              <button class="wish-btn ${isLiked ? "liked" : ""}" onclick="toggleWish('${p.id}')">${isLiked ? "&#9829;" : "&#9825;"}</button>
-            </div>
-            <div class="card-body">
-              <span class="card-cat">${p.category}</span>
-              <div class="card-title">${p.name}</div>
-              <div class="card-price">₹${Number(p.price).toLocaleString("en-IN")}</div>
-              <div class="size-row">
-                ${p.sizes.map(sz => `
-                  <button class="size-pill ${activeSize === sz ? "selected" : ""}" onclick="pickSize('${p.id}', '${sz}')">${sz}</button>
-                `).join("")}
-              </div>
-              <div class="card-btns">
-                <button class="btn-gold" onclick="addToCart('${p.id}')">Add to Bag (${activeSize})</button>
-                <button class="btn-emerald" onclick="quickWhatsApp('${p.id}')">Order on WhatsApp</button>
-                ${isAdmin ? `<button class="btn-danger" onclick="deleteProduct('${p.id}')">Remove Outfit</button>` : ""}
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function addToCart(id) {
-      const item = products.find(p => p.id === id);
-      if (!item) return;
-      const size = selectedSizes[id] || item.sizes[0];
-      const key = id + "_" + size;
-      const existing = cart.find(c => c.key === key);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ key, id: item.id, name: item.name, price: item.price, size, qty: 1 });
-      }
-      saveCart();
-      showToast(`Added ${item.name} (${size})`);
-    }
-
-    function removeFromCart(key) {
-      cart = cart.filter(c => c.key !== key);
-      saveCart();
-      renderCart();
-    }
-
-    function saveCart() {
-      localStorage.setItem("grace_cart", JSON.stringify(cart));
-      document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
-    }
-
-    function applyPromo() {
-      const code = document.getElementById("promoInput").value.trim().toUpperCase();
-      if (code === "GRACE10") {
-        promoDiscountRate = 0.10;
-        showToast("GRACE10 applied (10% OFF)");
-      } else {
-        promoDiscountRate = 0;
-        showToast("Invalid promo code");
-      }
-      renderCart();
-    }
-
-    function renderCart() {
-      const box = document.getElementById("cartItems");
-      if (currentUser && currentUser.role === "customer" && !document.getElementById("custName").value) {
-        document.getElementById("custName").value = currentUser.label.split("@")[0];
-      }
-
-      if (cart.length === 0) {
-        box.innerHTML = `<p style="color:var(--muted); font-size:0.86rem; padding:10px 0;">Your shopping bag is empty.</p>`;
-        document.getElementById("subTotal").textContent = "₹0";
-        document.getElementById("discountAmt").textContent = "-₹0";
-        document.getElementById("cartTotal").textContent = "₹0";
-        return;
-      }
-
-      let sub = 0;
-      box.innerHTML = cart.map(item => {
-        sub += item.price * item.qty;
-        return `
-          <div class="cart-row">
-            <div>
-              <strong>${item.name}</strong> <span style="color:var(--emerald); font-size:0.78rem;">[${item.size}]</span><br/>
-              <small>₹${item.price.toLocaleString("en-IN")} &times; ${item.qty}</small>
-            </div>
-            <button class="btn-danger" onclick="removeFromCart('${item.key}')">Remove</button>
-          </div>
-        `;
-      }).join("");
-
-      const discount = Math.round(sub * promoDiscountRate);
-      const total = sub - discount;
-      document.getElementById("subTotal").textContent = "₹" + sub.toLocaleString("en-IN");
-      document.getElementById("discountAmt").textContent = "-₹" + discount.toLocaleString("en-IN");
-      document.getElementById("cartTotal").textContent = "₹" + total.toLocaleString("en-IN");
-    }
-
-    function quickWhatsApp(id) {
-      const item = products.find(p => p.id === id);
-      if (!item) return;
-      const size = selectedSizes[id] || item.sizes[0];
-      const buyer = currentUser ? currentUser.label : "Guest";
-      const msg = encodeURIComponent(
-        `Hello Grace Shopping Mall WGL! I want to order:\n• ${item.name} (Size: ${size}) — ₹${item.price}\n• Account: ${buyer}`
-      );
-      window.open(`https://wa.me/${STORE_WHATSAPP}?text=${msg}`, "_blank");
-    }
-
-    function checkoutWhatsApp() {
-      if (cart.length === 0) {
-        showToast("Your bag is empty");
-        return;
-      }
-      const name = document.getElementById("custName").value.trim() || (currentUser ? currentUser.label : "Guest Shopper");
-      const account = currentUser ? currentUser.label : "Guest";
-      const addr = document.getElementById("custAddress").value.trim() || "Warangal";
-
-      let sub = 0;
-      const lines = cart.map(item => {
-        sub += item.price * item.qty;
-        return `• ${item.name} [${item.size}] x${item.qty} = ₹${item.price * item.qty}`;
-      }).join("\n");
-
-      const discount = Math.round(sub * promoDiscountRate);
-      const total = sub - discount;
-
-      const msg = encodeURIComponent(
-        `*New Order — Grace Shopping Mall WGL*\n\n*Customer:* ${name}\n*Account:* ${account}\n*Address:* ${addr}\n\n*Outfits:*\n${lines}\n\n*Subtotal:* ₹${sub}\n*Discount:* -₹${discount}\n*Total Payable:* ₹${total}`
-      );
-      window.open(`https://wa.me/${STORE_WHATSAPP}?text=${msg}`, "_blank");
-    }
-
-    function addProduct() {
-      const name = document.getElementById("prodName").value.trim();
-      const category = document.getElementById("prodCategory").value;
-      const price = Number(document.getElementById("prodPrice").value);
-      const sizesRaw = document.getElementById("prodSizes").value.trim();
-      const image = document.getElementById("prodImage").value.trim() || "https://via.placeholder.com/400x500/064e3b/d4af37?text=Grace+Mall";
-
-      if (!name || !price) {
-        showToast("Enter outfit name and price");
-        return;
-      }
-
-      const sizes = sizesRaw ? sizesRaw.split(",").map(s => s.trim()).filter(Boolean) : ["Free Size"];
-      products.unshift({ id: "c_" + Date.now(), name, category, price, sizes, image });
-      localStorage.setItem("grace_fashion_catalog", JSON.stringify(products));
-
-      document.getElementById("prodName").value = "";
-      document.getElementById("prodPrice").value = "";
-      document.getElementById("prodImage").value = "";
-
-      closeModal("authModal");
-      renderProducts();
-      showToast("Outfit added to store!");
-    }
-
-    function deleteProduct(id) {
-      products = products.filter(p => p.id !== id);
-      localStorage.setItem("grace_fashion_catalog", JSON.stringify(products));
-      renderProducts();
-      showToast("Outfit removed");
-    }
-
-    function openModal(id) {
-      if (id === "cartModal") renderCart();
-      if (id === "authModal") updateAuthUI();
-      document.getElementById(id).classList.add("open");
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-
-    // Initialize
-    updateAuthUI();
-    saveCart();
-    renderProducts();
-  </script>
-</body>
-</html>
+        image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?
